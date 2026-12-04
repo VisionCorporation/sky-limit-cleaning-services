@@ -1,1 +1,179 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #11598d;
+    --color-on-primary: #ffffff;
+    --color-mid-blue: #2988c9;
+    --color-bright-blue: #1ba7e0;
+
+    --color-primary-20: #003355;
+    --color-primary-30: #004a79;
+    --color-primary-90: #cfe4ff;
+    --color-primary-95: #e9f1ff;
+
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f3f8fb;
+    --color-ink: #1b2733;
+    --color-muted: #5b6b7a;
+    --color-outline: #e3ebf0;
+    --color-outline-strong: #bbc8d8;
+
+    --color-whatsapp: #075e54;
+    --color-on-whatsapp: #ffffff;
+    --color-star: #f59e0b;
+
+    --shadow-soft: 0 8px 30px rgba(17, 89, 141, 0.06);
+
+    --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/assets/fonts/PlusJakartaSans-VariableFont_wght.woff2') format('woff2');
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Fallback';
+    src: local('Arial');
+    size-adjust: 104%;
+    ascent-override: 98%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+
+@layer base {
+    :root {
+        --fw-regular: 400;
+        --fw-medium: 500;
+        --fw-semibold: 600;
+        --fw-bold: 700;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', 'Plus Jakarta Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-weight: var(--fw-regular);
+        color: var(--color-ink);
+        background-color: var(--color-surface);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--color-primary);
+    }
+
+    h1 {
+        font-weight: var(--fw-bold);
+    }
+
+    h2 {
+        font-weight: var(--fw-bold);
+    }
+
+    h3 {
+        font-weight: var(--fw-semibold);
+    }
+
+    h4,
+    h5,
+    h6 {
+        font-weight: var(--fw-semibold);
+    }
+
+    p,
+    li,
+    td,
+    dd {
+        font-weight: var(--fw-regular);
+    }
+
+    strong,
+    b {
+        font-weight: var(--fw-semibold);
+    }
+
+    a {
+        font-weight: var(--fw-medium);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        color: var(--color-primary);
+        transition: color 150ms ease-out;
+    }
+
+    a:hover {
+        color: var(--color-mid-blue);
+    }
+
+    button,
+    .btn {
+        font-family: inherit;
+        font-weight: var(--fw-semibold);
+        letter-spacing: 0.01em;
+    }
+
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+        font-weight: var(--fw-regular);
+    }
+
+    label {
+        font-weight: var(--fw-medium);
+    }
+
+    nav a {
+        font-weight: var(--fw-medium);
+    }
+
+    nav a[aria-current="page"],
+    nav a.active {
+        font-weight: var(--fw-semibold);
+    }
+
+    small,
+    .caption {
+        font-weight: var(--fw-regular);
+    }
+
+    .price,
+    .stat,
+    .badge {
+        font-weight: var(--fw-bold);
+    }
+
+    footer {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+    }
+
+    footer a {
+        font-weight: var(--fw-regular);
+        color: rgb(255 255 255 / 0.85);
+    }
+
+    footer a:hover {
+        color: #ffffff;
+    }
+
+    footer h4 {
+        font-weight: var(--fw-semibold);
+        color: var(--color-on-primary);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-bright-blue);
+        outline-offset: 2px;
+    }
+}
