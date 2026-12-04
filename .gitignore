@@ -1,15 +1,19 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+
+# Dependencies
+/node_modules/
 
 # Node
-/node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
 
 # IDEs and editors
 .idea/
@@ -26,17 +30,26 @@ yarn-error.log
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-.history/*
+.history/
+
+# Angular
+/.angular/cache/
+
+# Testing and coverage
+/coverage/
+/__screenshots__/
+testem.log
 
 # Miscellaneous
-/.angular/cache
 .sass-cache/
 /connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
+/typings/
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 
 # System files
 .DS_Store
