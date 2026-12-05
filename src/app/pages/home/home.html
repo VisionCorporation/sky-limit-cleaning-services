@@ -70,8 +70,6 @@
     </div>
 </section>
 
-
-
 <section class="relative z-10 -mt-8 sm:-mt-10 px-4 sm:px-6">
     <div
         class="max-w-300 mx-auto min-h-30 bg-surface rounded-2xl sm:rounded-[28px] border border-outline shadow-sm px-4 sm:px-5 lg:px-7 py-5 sm:py-6 grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[auto_repeat(4,minmax(0,1fr))] items-center gap-x-3 sm:gap-x-4 xl:gap-x-6 gap-y-4 sm:gap-y-5">
@@ -156,5 +154,108 @@
             </span>
         </div>
 
+    </div>
+</section>
+
+<section class="py-section-lg px-5 sm:px-6">
+    <div class="max-w-300 mx-auto flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-2xl">
+            <h2 class="font-headline sm:text-headline-lg text-primary text-headline-lg-mobile">What we do</h2>
+            <p class="font-body sm:text-body-lg text-on-surface-muted text-pretty text-body-md">
+                From a weekly home clean to a full post-construction clearout, we handle it properly.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+            @for (service of services; track service.icon) {
+            <article class="bg-surface sm:rounded-lg border border-outline sm:p-6 flex flex-col sm:gap-3
+                           hover:border-mid-blue hover:-translate-y-1 hover:shadow-md
+                           transition-all duration-state-change rounded-md p-4 gap-2">
+
+                <div class="w-11 h-11 rounded-md bg-surface-subtle text-bright-blue flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        @switch (service.icon) {
+                        @case ('home') {
+                        <path d="m3 10 9-7 9 7" />
+                        <path d="M5 9v11h14V9" />
+                        <path d="M9 20v-7h6v7" />
+                        }
+
+                        @case ('office') {
+                        <rect x="3" y="7" width="18" height="14" rx="1.5" />
+                        <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" />
+                        <path d="M7 17h.01M17 17h.01" />
+                        }
+
+                        @case ('moving') {
+                        <path d="M3 7h11v13H3z" />
+                        <path d="M14 11h4l3 3v6h-7z" />
+                        <circle cx="7" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M6 11h5M8.5 8.5v5" />
+                        }
+
+                        @case ('construction') {
+                        <path d="m14 7 3-3 4 4-3 3" />
+                        <path d="m17 4 3 3M3 21l7-7" />
+                        <path d="m9 13 2 2-5 5H3v-3z" />
+                        <path d="m14 10 3 3" />
+                        <path d="m5 3 1 2M3 7l2 1M10 3v2" />
+                        }
+
+                        @case ('event') {
+                        <path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z" />
+                        <path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z" />
+                        <path d="m5 14 .7 1.8L7.5 16.5l-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7z" />
+                        }
+
+                        @case ('carpet') {
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M3 9h18M3 15h18M8 4v5M16 9v6M8 15v5" />
+                        <path d="M12 11v2" />
+                        }
+
+                        @case ('laundry') {
+                        <rect x="4" y="3" width="16" height="18" rx="2" />
+                        <path d="M4 7h16" />
+                        <circle cx="8" cy="5" r=".5" fill="currentColor" />
+                        <circle cx="11" cy="5" r=".5" fill="currentColor" />
+                        <circle cx="12" cy="14" r="4" />
+                        <path d="m9.2 11.2 5.6 5.6" />
+                        }
+
+                        @case ('equipment') {
+                        <path d="m14.5 6.5 3 3" />
+                        <path d="m13 8 3-3a2.1 2.1 0 0 1 3 3l-3 3" />
+                        <path d="m12 9-8 8a2.1 2.1 0 0 0 3 3l8-8" />
+                        <path d="m5 5 2-2 4 4-2 2z" />
+                        <path d="m3 21 2-2M19 3l2-2" />
+                        }
+                        }
+                    </svg>
+                </div>
+
+                <h3 class="font-title sm:text-title-lg text-on-surface text-title-md ">
+                    {{ service.title }}
+                </h3>
+
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                    {{ service.description }}
+                </p>
+            </article>
+            }
+        </div>
+
+        <div>
+            <a routerLink="/services" data-component-id="button-secondary" data-component-type="button"
+                data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-primary
+                       bg-surface text-primary px-7 py-3 font-label text-label-lg
+                       hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">See all services</span>
+            </a>
+        </div>
     </div>
 </section>

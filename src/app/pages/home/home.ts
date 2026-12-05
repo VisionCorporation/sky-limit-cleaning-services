@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SERVICES } from '../../data/constants/home.constants';
 
 @Component({
   selector: 'app-home',
@@ -8,5 +9,5 @@ import { RouterLink } from '@angular/router';
   styleUrl: './home.css',
 })
 export class Home {
-
+  public readonly services = SERVICES;
 }
