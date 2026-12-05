@@ -1,3 +1,25 @@
-<h1 class="text-3xl text-center font-bold underline">
-  Hello world!
-</h1>
+<div class="min-h-svh pb-14 sm:pb-16">
+  <app-header />
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <app-footer />
+</div>
+
+<div
+  class="flex lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline px-4 py-3 items-center justify-between gap-3">
+
+  <div class="flex flex-col">
+    <span class="font-label text-label-sm text-on-surface-muted">Home cleaning</span>
+    <span class="font-title text-title-md text-primary tabular-nums">
+      From GH₵1,000
+    </span>
+  </div>
+
+  <a routerLink="/pricing-and-booking"
+    class="rounded-full py-2.5 bg-primary text-on-primary px-6 font-label text-label-md hover:bg-primary-30 transition-colors duration-state-change ease-state-change">
+    Book Now
+  </a>
+</div>
