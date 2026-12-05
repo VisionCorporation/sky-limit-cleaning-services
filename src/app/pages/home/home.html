@@ -251,10 +251,83 @@
 
         <div>
             <a routerLink="/services" data-component-id="button-secondary" data-component-type="button"
-                data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-primary
-                       bg-surface text-primary px-7 py-3 font-label text-label-lg
+                data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-primary
+                       bg-surface text-primary sm:px-7 py-3 px-6 font-label text-label-lg
                        hover:bg-surface-subtle transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">See all services</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="bg-surface-subtle py-section-lg px-6">
+    <div class="max-w-300 mx-auto flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-2xl">
+            <h2 class="font-headline sm:text-headline-lg text-primary text-headline-lg-mobile">Laundry, without the trip
+            </h2>
+            <p class="font-body sm:text-body-lg text-on-surface-muted text-body-md">Your clothes get cleaner. Your
+                weekend gets longer.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 relative">
+            @for (process of laundryProcess; track process.step) {
+            <article class="bg-surface rounded-lg border border-outline p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <span class="sm:w-9 sm:h-9 w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md
+                           flex items-center justify-center tabular-nums">
+                        {{ process.step }}
+                    </span>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        class="text-bright-blue" aria-hidden="true">
+
+                        @switch (process.icon) {
+                        @case ('bag') {
+                        <path d="M5 8h14l1 13H4L5 8Z" />
+                        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                        <path d="M9 13v2M15 13v2" />
+                        }
+
+                        @case ('pickup') {
+                        <path d="M3 7h11v11H3z" />
+                        <path d="M14 11h4l3 4v3h-7z" />
+                        <circle cx="7.5" cy="18" r="2" />
+                        <circle cx="17.5" cy="18" r="2" />
+                        <path d="M14 15h7" />
+                        }
+
+                        @case ('iron') {
+                        <path d="M3 17h18l-2-7a4 4 0 0 0-4-3H9a6 6 0 0 0-6 6v4Z" />
+                        <path d="M9 7V5a2 2 0 0 1 2-2h3" />
+                        <path d="M7 17v2M17 17v2" />
+                        }
+
+                        @case ('delivery') {
+                        <path d="m5 12 4 4L19 6" />
+                        <circle cx="12" cy="12" r="10" />
+                        }
+                        }
+                    </svg>
+                </div>
+
+                <h3 class="font-title sm:text-title-lg text-on-surface text-title-md">
+                    {{ process.title }}
+                </h3>
+
+                <p class="font-body text-body-sm text-on-surface-muted">
+                    {{ process.description }}
+                </p>
+            </article>
+            }
+        </div>
+
+        <div>
+            <a routerLink="/pricing-and-booking" data-component-id="button-primary" data-component-type="button"
+                data-component-variant="primary"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary sm:px-7 sm:py-3.5 px-6 py-3.5 font-label text-label-lg hover:bg-primary-30 transition-colors duration-state-change">
+                <span>Schedule a Laundry Pickup</span>
             </a>
         </div>
     </div>

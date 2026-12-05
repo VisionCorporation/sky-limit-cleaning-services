@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SERVICES } from '../../data/constants/home.constants';
+import { LAUNDRY_PROCESS, SERVICES } from '../../data/constants/home.constants';
 
 @Component({
   selector: 'app-home',
@@ -10,4 +10,5 @@ import { SERVICES } from '../../data/constants/home.constants';
 })
 export class Home {
   public readonly services = SERVICES;
+  public readonly laundryProcess = LAUNDRY_PROCESS;
 }

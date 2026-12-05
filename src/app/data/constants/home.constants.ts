@@ -56,3 +56,43 @@ export const SERVICES: Service[] = [
         icon: 'equipment'
     }
 ];
+
+export type LaundryProcessIcon =
+    | 'bag'
+    | 'pickup'
+    | 'iron'
+    | 'delivery';
+
+export interface LaundryProcessStep {
+    step: number;
+    title: string;
+    description: string;
+    icon: LaundryProcessIcon;
+}
+
+export const LAUNDRY_PROCESS: LaundryProcessStep[] = [
+    {
+        step: 1,
+        title: 'Bag it.',
+        description: 'Put all your dirty clothes in a bag.',
+        icon: 'bag'
+    },
+    {
+        step: 2,
+        title: 'We pick up.',
+        description: 'Our team collects from your door.',
+        icon: 'pickup'
+    },
+    {
+        step: 3,
+        title: 'We clean.',
+        description: 'Washed, dried and ironed with care.',
+        icon: 'iron'
+    },
+    {
+        step: 4,
+        title: 'We deliver.',
+        description: 'Clean, folded clothes back to you.',
+        icon: 'delivery'
+    }
+];
