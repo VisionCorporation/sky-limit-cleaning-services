@@ -96,3 +96,26 @@ export const LAUNDRY_PROCESS: LaundryProcessStep[] = [
         icon: 'delivery'
     }
 ];
+
+export const REASONS = [
+    {
+        title: 'Experience that goes back years',
+        description: 'Our founder has worked in professional cleaning since his teens.',
+        icon: 'experience',
+    },
+    {
+        title: 'Quotes that make sense',
+        description: 'You see what you are paying for before we start.',
+        icon: 'quotes',
+    },
+    {
+        title: 'Attention to detail',
+        description: 'We do not leave until the space meets our standard.',
+        icon: 'details',
+    },
+    {
+        title: 'Flexible and reliable',
+        description: 'Homes, offices and institutions, on your timing.',
+        icon: 'reliable',
+    },
+] 

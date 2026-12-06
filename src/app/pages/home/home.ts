@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LAUNDRY_PROCESS, SERVICES } from '../../data/constants/home.constants';
+import { LAUNDRY_PROCESS, REASONS, SERVICES } from '../../data/constants/home.constants';
 import { Seo } from '../../services/seo/seo';
 
 @Component({
@@ -12,6 +12,7 @@ import { Seo } from '../../services/seo/seo';
 export class Home {
   public readonly services = SERVICES;
   public readonly laundryProcess = LAUNDRY_PROCESS;
+  public readonly reasons = REASONS;
   private readonly seoService = inject(Seo);
 
   constructor() {
