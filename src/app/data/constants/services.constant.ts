@@ -54,3 +54,35 @@ export const SERVICES = [
             'Carpets trap dust, spills and odours over time. Our deep cleaning lifts out dirt and stains and leaves carpets fresher and more hygienic.',
     },
 ]
+
+
+export const LAUNDRY_STEPS = [
+    {
+        number: 1,
+        title: 'Bag it',
+        description: 'Put all your dirty clothes in a bag.',
+        icon: 'bag',
+        showConnector: true,
+    },
+    {
+        number: 2,
+        title: 'We pick up',
+        description: 'Our team collects from your door.',
+        icon: 'truck',
+        showConnector: true,
+    },
+    {
+        number: 3,
+        title: 'We clean',
+        description: 'Washed, dried and ironed with care.',
+        icon: 'washing-machine',
+        showConnector: true,
+    },
+    {
+        number: 4,
+        title: 'We deliver',
+        description: 'Clean, folded clothes back to you.',
+        icon: 'delivery',
+        showConnector: false,
+    },
+] 
