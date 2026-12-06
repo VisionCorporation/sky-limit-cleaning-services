@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Seo } from '../../services/seo/seo';
+import { VALUES } from '../../data/constants/about.constant';
 
 @Component({
   selector: 'app-about',
@@ -8,6 +9,7 @@ import { Seo } from '../../services/seo/seo';
   styleUrl: './about.css',
 })
 export class About {
+  public readonly values = VALUES;
   private readonly seoService = inject(Seo);
 
   constructor() {

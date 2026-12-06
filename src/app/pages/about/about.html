@@ -171,3 +171,69 @@
         </article>
     </div>
 </section>
+
+<section class="py-section-lg px-6">
+    <div class="max-w-300 mx-auto flex flex-col gap-10">
+        <div class="flex flex-col gap-3 max-w-2xl">
+            <h2 class="font-headline sm:text-headline-lg text-primary text-headline-lg-mobile">What we stand for</h2>
+            <p class="font-body sm:text-body-lg text-on-surface-muted text-pretty text-body-md">
+                Five principles that shape every job we take on.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 items-stretch">
+            @for (value of values; track value.title) {
+            <div
+                [class]="`${value.columnClass} bg-surface rounded-2xl border border-outline shadow-sm p-6 flex flex-col gap-3`">
+                <span class="w-12 h-12 mb-2 rounded-xl bg-surface-subtle flex items-center justify-center">
+                    <svg class="w-6 h-6 text-bright-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        @switch (value.icon) {
+                        @case ('reliability') {
+                        <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
+                        <path d="M12 6v6l4 2" stroke="white" />
+                        }
+
+                        @case ('quality') {
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                        }
+
+                        @case ('fairness') {
+                        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                        <path d="M7 21h10" />
+                        <path d="M12 3v18" />
+                        <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                        }
+
+                        @case ('care') {
+                        <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" />
+                        <path
+                            d="m7 20 1.6 1.4c.3.4.8.6 1.4.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
+                        <path d="m2 15 6 6" />
+                        <path
+                            d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z" />
+                        }
+
+                        @case ('responsibility') {
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                        }
+                        }
+                    </svg>
+                </span>
+
+                <h3 class="font-title text-title-lg text-primary">
+                    {{ value.title }}
+                </h3>
+
+                <p class="font-body text-body-md text-on-surface-muted">
+                    {{ value.description }}
+                </p>
+            </div>
+            }
+        </div>
+    </div>
+</section>
