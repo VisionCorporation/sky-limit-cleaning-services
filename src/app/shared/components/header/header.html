@@ -1,73 +1,73 @@
-    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline">
-        <div class="max-w-300 mx-auto px-5 md:px-6 h-18 md:h-20 flex items-center justify-between gap-3 md:gap-6">
-            <a routerLink="/" class="flex items-center shrink-0">
-                <img src="/assets/icons/sky-limit-logo.svg" alt="Sky Limit Cleaning Services Logo" width="240" height="73"
-                    class="h-11 sm:h-14 w-auto max-w-60 object-contain" />
+<header class="sticky top-0 z-40 bg-surface/95 border-b border-outline">
+    <div class="max-w-300 mx-auto px-5 md:px-6 h-18 md:h-20 flex items-center justify-between gap-3 md:gap-6">
+        <a routerLink="/" class="flex items-center shrink-0">
+            <img src="/assets/icons/sky-limit-logo.svg" alt="Sky Limit Cleaning Services" width="240" height="73"
+                loading="eager" fetchpriority="high" decoding="async"
+                class="h-11 sm:h-14 w-auto max-w-60 object-contain" />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+            @for (link of navigationLinks; track link.path) {
+            <a [routerLink]="link.path" routerLinkActive="text-primary font-semibold"
+                [routerLinkActiveOptions]="{ exact: true }" class="font-label text-label-md text-on-surface-muted
+                        hover:text-primary transition-colors duration-state-change">
+                {{ link.label }}
+            </a>
+            }
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3 shrink-0">
+            <a routerLink="/pricing-and-booking" data-component-id="button-primary" data-component-type="button"
+                data-component-variant="primary"
+                class="hidden md:inline-flex items-center justify-center gap-2 h-11 rounded-full bg-primary text-on-primary px-6 font-label text-label-md hover:bg-primary-30 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Book a Cleaning</span>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+            <a href="https://wa.me/skylimitcleaningservice" target="_blank" rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp" class="inline-flex items-center justify-center w-11 h-11 rounded-full
+         border border-outline hover:border-whatsapp hover:bg-surface-subtle
+         hover:opacity-90 transition-all duration-state-change ease-state-change">
+                <img src="/assets/icons/whatsapp.svg" alt="" aria-hidden="true" width="28" height="28" loading="eager"
+                    decoding="async" class="w-7 h-7 object-contain" />
+            </a>
+        </div>
+
+        <div class="lg:hidden flex items-center gap-2">
+            <button type="button" aria-label="Toggle navigation menu" [attr.aria-expanded]="isMobileMenuOpen"
+                (click)="isMobileMenuOpen = !isMobileMenuOpen"
+                class="cursor-pointer w-10 h-10 rounded-full border border-outline flex items-center justify-center text-primary hover:border-primary hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="transition-transform duration-300 ease-in-out" [class.rotate-90]="isMobileMenuOpen">
+                    @if (!isMobileMenuOpen) {
+                    <path d="M4 5h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 19h16" />
+                    } @else {
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                    }
+                </svg>
+            </button>
+
+        </div>
+    </div>
+
+    <nav class="lg:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-in-out"
+        [class.grid-rows-[0fr]]="!isMobileMenuOpen" [class.grid-rows-[1fr]]="isMobileMenuOpen"
+        [class.opacity-0]="!isMobileMenuOpen" [class.opacity-100]="isMobileMenuOpen"
+        [attr.aria-hidden]="!isMobileMenuOpen" [attr.inert]="!isMobileMenuOpen ? '' : null"
+        aria-label="Mobile navigation">
+        <div class="overflow-hidden min-h-0">
+            <div class="border-t border-outline bg-surface px-5 py-4 flex flex-col gap-3">
                 @for (link of navigationLinks; track link.path) {
                 <a [routerLink]="link.path" routerLinkActive="text-primary font-semibold"
-                    [routerLinkActiveOptions]="{ exact: true }" class="font-label text-label-md text-on-surface-muted
-                        hover:text-primary transition-colors duration-state-change">
+                    [routerLinkActiveOptions]="{ exact: true }" (click)="isMobileMenuOpen = false"
+                    class="font-label text-label-lg text-on-surface-muted py-1 hover:text-primary transition-colors duration-150">
                     {{ link.label }}
                 </a>
                 }
-            </nav>
-
-            <div class="hidden lg:flex items-center gap-3 shrink-0">
-                <a routerLink="/pricing-and-booking" data-component-id="button-primary" data-component-type="button"
-                    data-component-variant="primary"
-                    class="hidden md:inline-flex items-center justify-center gap-2 h-11 rounded-full bg-primary text-on-primary px-6 font-label text-label-md hover:bg-primary-30 transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-md">Book a Cleaning</span>
-                </a>
-
-                <a href="https://wa.me/skylimitcleaningservice" target="_blank" rel="noopener noreferrer"
-                    data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
-                    aria-label="Chat on WhatsApp" class="inline-flex items-center justify-center w-11 h-11 rounded-full
-                    border border-outline
-                    hover:border-whatsapp hover:bg-surface-subtle
-                    hover:opacity-90 transition-all duration-state-change ease-state-change">
-                    <img src="/assets/icons/whatsapp.svg" alt="" aria-hidden="true" class="w-7 h-7 object-contain" />
-                </a>
-            </div>
-
-            <div class="lg:hidden flex items-center gap-2">
-                <button type="button" aria-label="Toggle navigation menu" [attr.aria-expanded]="isMobileMenuOpen"
-                    (click)="isMobileMenuOpen = !isMobileMenuOpen"
-                    class="cursor-pointer w-10 h-10 rounded-full border border-outline flex items-center justify-center text-primary hover:border-primary hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="transition-transform duration-300 ease-in-out" [class.rotate-90]="isMobileMenuOpen">
-                        @if (!isMobileMenuOpen) {
-                        <path d="M4 5h16" />
-                        <path d="M4 12h16" />
-                        <path d="M4 19h16" />
-                        } @else {
-                        <path d="M18 6 6 18" />
-                        <path d="m6 6 12 12" />
-                        }
-                    </svg>
-                </button>
-
             </div>
         </div>
-
-        <nav class="lg:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-in-out"
-            [class.grid-rows-[0fr]]="!isMobileMenuOpen" [class.grid-rows-[1fr]]="isMobileMenuOpen"
-            [class.opacity-0]="!isMobileMenuOpen" [class.opacity-100]="isMobileMenuOpen"
-            [attr.aria-hidden]="!isMobileMenuOpen" [attr.inert]="!isMobileMenuOpen ? '' : null"
-            aria-label="Mobile navigation">
-            <div class="overflow-hidden min-h-0">
-                <div class="border-t border-outline bg-surface px-5 py-4 flex flex-col gap-3">
-                    @for (link of navigationLinks; track link.path) {
-                    <a [routerLink]="link.path" routerLinkActive="text-primary font-semibold"
-                        [routerLinkActiveOptions]="{ exact: true }" (click)="isMobileMenuOpen = false"
-                        class="font-label text-label-lg text-on-surface-muted py-1 hover:text-primary transition-colors duration-150">
-                        {{ link.label }}
-                    </a>
-                    }
-                </div>
-            </div>
-        </nav>
-    </header>
+    </nav>
+</header>
