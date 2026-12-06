@@ -118,4 +118,22 @@ export const REASONS = [
         description: 'Homes, offices and institutions, on your timing.',
         icon: 'reliable',
     },
-] 
+]
+
+export const REVIEWS = [
+    {
+        name: 'Akosua Boateng',
+        comment:
+            'They handled our move-in deep clean in East Legon. Every bathroom tile, kitchen cabinet, and window track was spotless.',
+    },
+    {
+        name: 'Kofi Owusu-Ansah',
+        comment:
+            'We use Sky Limit for both our Airport Residential office and weekly laundry pickup. Always punctual and transparent with quotes.',
+    },
+    {
+        name: 'Efua Quartey',
+        comment:
+            'After our renovation in Cantonments, the cement dust was everywhere. Their post-construction crew made the place livable in one day.',
+    },
+]

@@ -395,3 +395,60 @@
 
     </div>
 </section>
+
+<section class="bg-surface-subtle py-section-lg px-6">
+    <div class="max-w-300 mx-auto flex flex-col gap-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+                <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+                    Do not take our word for it.
+                </h2>
+                <p class="font-body text-body-md sm:text-body-lg text-on-surface-muted text-pretty">
+                    Real Google reviews from real customers.
+                </p>
+            </div>
+
+            <a href="#google-reviews"
+                class="hidden md:inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-surface text-primary px-6 py-2.5 font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change">
+                <span>Read all reviews on Google</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            @for (review of reviews; track review.name) {
+            <article
+                class="bg-surface rounded-lg border border-outline p-6 shadow-sm flex flex-col justify-between gap-4">
+
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-0.5 text-[#F9A01B]" aria-label="5 out of 5 stars">
+                            @for (star of [1, 2, 3, 4, 5]; track star) {
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
+                                stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                    d="M12 3L14.59 8.94L21.04 9.56L16.19 13.86L17.58 20.19L12 16.9L6.42 20.19L7.81 13.86L2.96 9.56L9.41 8.94Z" />
+                            </svg>
+                            }
+                        </div>
+
+                        <span class="font-label text-label-sm text-primary">Google</span>
+                    </div>
+
+                    <p class="font-body text-body-sm sm:text-body-md text-pretty text-on-surface-muted">
+                        "{{ review.comment }}"
+                    </p>
+                </div>
+
+                <p class="font-title text-title-md text-on-surface">
+                    {{ review.name }}
+                </p>
+            </article>
+            }
+        </div>
+
+        <a href="#google-reviews"
+            class="w-full sm:w-auto sm:self-start md:hidden inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-surface text-primary sm:px-7 sm:py-3.5 px-6 py-3.5 font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+            <span>Read all reviews on Google</span>
+        </a>
+    </div>
+</section>
