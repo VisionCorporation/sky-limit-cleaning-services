@@ -60,7 +60,7 @@ export const SERVICES: Service[] = [
 export type LaundryProcessIcon =
     | 'bag'
     | 'pickup'
-    | 'iron'
+    | 'washing-machine'
     | 'delivery';
 
 export interface LaundryProcessStep {
@@ -86,8 +86,8 @@ export const LAUNDRY_PROCESS: LaundryProcessStep[] = [
     {
         step: 3,
         title: 'We clean.',
-        description: 'Washed, dried and ironed with care.',
-        icon: 'iron'
+        description: 'Washed, dried and washing-machineed with care.',
+        icon: 'washing-machine'
     },
     {
         step: 4,
