@@ -39,3 +39,149 @@
         </a>
     </div>
 </section>
+
+<section class="py-section-lg px-6">
+    <div class="max-w-300 mx-auto flex flex-col gap-20">
+        @for (service of services; track service.title) {
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+
+            @if (service.imagePosition === 'left') {
+            <div class="order-1 md:order-0 md:col-span-6 rounded-xl overflow-hidden border border-outline shadow-sm">
+                <!-- <img [src]="service.image" [alt]="service.imageAlt" width="720" height="480" loading="lazy"
+                    decoding="async" class="w-full h-70 sm:h-90 object-cover"> -->
+
+                <div
+                    class="order-1 md:order-0 md:col-span-6 h-70 sm:h-90 rounded-xl overflow-hidden border border-outline shadow-sm bg-surface-subtle flex flex-col items-center justify-center gap-3">
+
+                    <div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-bright-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="m21 15-5-5L5 21" />
+                        </svg>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="font-label text-label-md text-primary">
+                            {{ service.title }}
+                        </p>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-1">
+                            Image coming soon
+                        </p>
+                    </div>
+                </div>
+            </div>
+            }
+
+            <div class="order-2 md:order-0 md:col-span-6 flex flex-col gap-5 items-start">
+
+                <div class="w-12 h-12 rounded-md bg-surface-subtle text-bright-blue flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        @switch (service.icon) {
+                        @case ('home') {
+                        <path d="m3 10 9-7 9 7" />
+                        <path d="M5 9v11h14V9" />
+                        <path d="M9 20v-7h6v7" />
+                        }
+
+                        @case ('office') {
+                        <rect x="3" y="7" width="18" height="14" rx="1.5" />
+                        <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" />
+                        <path d="M7 17h.01M17 17h.01" />
+                        }
+
+                        @case ('moving') {
+                        <path d="M3 7h11v13H3z" />
+                        <path d="M14 11h4l3 3v6h-7z" />
+                        <circle cx="7" cy="20" r="1.5" />
+                        <circle cx="18" cy="20" r="1.5" />
+                        <path d="M6 11h5M8.5 8.5v5" />
+                        }
+
+                        @case ('construction') {
+                        <path d="m14 7 3-3 4 4-3 3" />
+                        <path d="m17 4 3 3M3 21l7-7" />
+                        <path d="m9 13 2 2-5 5H3v-3z" />
+                        <path d="m14 10 3 3" />
+                        <path d="m5 3 1 2M3 7l2 1M10 3v2" />
+                        }
+
+                        @case ('event') {
+                        <path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z" />
+                        <path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z" />
+                        <path d="m5 14 .7 1.8L7.5 16.5l-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7z" />
+                        }
+
+                        @case ('carpet') {
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M3 9h18M3 15h18M8 4v5M16 9v6M8 15v5" />
+                        <path d="M12 11v2" />
+                        }
+                        }
+                    </svg>
+                </div>
+
+                <h2 class="font-headline sm:text-headline-md text-headline-sm text-primary">
+                    {{ service.title }}
+                </h2>
+
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                    {{ service.description }}
+                </p>
+
+                <a routerLink="/pricing-and-booking"
+                    class="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-md hover:bg-primary-30 transition-colors duration-state-change">
+
+                    <span>Get a quote</span>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true"
+                        class="shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+
+
+            @if (service.imagePosition === 'right') {
+            <div class="order-1 md:order-0 md:col-span-6 rounded-xl overflow-hidden border border-outline shadow-sm">
+                <!-- <img [src]="service.image" [alt]="service.imageAlt" width="720" height="480" loading="lazy"
+                    decoding="async" class="w-full h-70 sm:h-90 object-cover"> -->
+
+                <div
+                    class="order-1 md:order-0 md:col-span-6 h-70 sm:h-90 rounded-xl overflow-hidden border border-outline shadow-sm bg-surface-subtle flex flex-col items-center justify-center gap-3">
+
+                    <div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-bright-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="m21 15-5-5L5 21" />
+                        </svg>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="font-label text-label-md text-primary">
+                            {{ service.title }}
+                        </p>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-1">
+                            Image coming soon
+                        </p>
+                    </div>
+                </div>
+            </div>
+            }
+
+        </div>
+        }
+
+    </div>
+</section>

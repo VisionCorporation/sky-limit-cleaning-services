@@ -1,13 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { Seo } from '../../services/seo/seo';
+import { SERVICES } from '../../data/constants/services.constant';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-services',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './services.html',
   styleUrl: './services.css',
 })
 export class Services {
+  public readonly services = SERVICES;
   private readonly seoService = inject(Seo);
 
   constructor() {
