@@ -43,7 +43,7 @@
 <section class="py-section-lg px-6">
     <div class="max-w-300 mx-auto flex flex-col gap-20">
         @for (service of services; track service.title) {
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center border border-outline md:border-none p-3 md:p-0 rounded">
 
             @if (service.imagePosition === 'left') {
             <div class="order-1 md:order-0 md:col-span-6 rounded-xl overflow-hidden border border-outline shadow-sm">
