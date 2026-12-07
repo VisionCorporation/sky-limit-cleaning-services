@@ -11,8 +11,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes), provideClientHydration(withEventReplay()),
     provideRouter(routes,
       withInMemoryScrolling({
-        scrollPositionRestoration: 'top',
-        anchorScrolling: 'enabled'
+        anchorScrolling: 'enabled',
+        scrollPositionRestoration: 'enabled'
       }),
     ),
   ]
