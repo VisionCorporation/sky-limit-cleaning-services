@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Seo } from '../../services/seo/seo';
+import { HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.constants';
 
 @Component({
   selector: 'app-pricing-and-booking',
@@ -8,6 +9,7 @@ import { Seo } from '../../services/seo/seo';
   styleUrl: './pricing-and-booking.css',
 })
 export class PricingAndBooking {
+  public readonly homeCleaningPrices = HOME_CLEANING_PRICES;
   private readonly seoService = inject(Seo);
 
   constructor() {
