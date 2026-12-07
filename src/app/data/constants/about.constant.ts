@@ -29,4 +29,4 @@ export const VALUES = [
         icon: 'responsibility',
         columnClass: 'sm:col-span-2 lg:col-span-3',
     },
-] 
+] as const;

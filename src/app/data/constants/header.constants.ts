@@ -19,4 +19,4 @@ export const HEADER_NAVIGATION_LINKS = [
         label: 'Blog',
         path: '/blog'
     }
-];
+] as const;

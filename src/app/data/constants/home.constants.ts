@@ -55,7 +55,7 @@ export const SERVICES: Service[] = [
         description: 'Professional tools for your own jobs',
         icon: 'equipment'
     }
-];
+] as const;
 
 export type LaundryProcessIcon =
     | 'bag'
@@ -95,7 +95,7 @@ export const LAUNDRY_PROCESS: LaundryProcessStep[] = [
         description: 'Clean, folded clothes back to you.',
         icon: 'delivery'
     }
-];
+] as const;
 
 export const REASONS = [
     {
@@ -118,7 +118,7 @@ export const REASONS = [
         description: 'Homes, offices and institutions, on your timing.',
         icon: 'reliable',
     },
-]
+] as const;
 
 export const REVIEWS = [
     {
@@ -136,4 +136,4 @@ export const REVIEWS = [
         comment:
             'After our renovation in Cantonments, the cement dust was everywhere. Their post-construction crew made the place livable in one day.',
     },
-]
+] as const;

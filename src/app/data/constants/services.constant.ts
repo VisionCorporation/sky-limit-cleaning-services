@@ -53,7 +53,7 @@ export const SERVICES = [
         description:
             'Carpets trap dust, spills and odours over time. Our deep cleaning lifts out dirt and stains and leaves carpets fresher and more hygienic.',
     },
-]
+] as const;
 
 
 export const LAUNDRY_STEPS = [
@@ -85,4 +85,4 @@ export const LAUNDRY_STEPS = [
         icon: 'delivery',
         showConnector: false,
     },
-] 
+] as const;

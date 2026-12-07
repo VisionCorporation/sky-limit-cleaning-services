@@ -26,7 +26,7 @@ export const FOOTER_SOCIAL_LINKS: FooterSocialLink[] = [
         url: 'https://wa.me/233548093344',
         ariaLabel: 'Chat with Sky Limit Cleaning Services on WhatsApp'
     }
-];
+] as const;
 
 export interface FooterLink {
     label: string;
@@ -54,7 +54,7 @@ export const FOOTER_LINKS: FooterLink[] = [
         label: 'Blog',
         path: '/blog'
     }
-];
+] as const;
 
 
 export const FOOTER_SERVICES: string[] = [
@@ -64,7 +64,7 @@ export const FOOTER_SERVICES: string[] = [
     "Event & Carpet Cleaning",
     "Laundry Pickup & Delivery",
     "Equipment Rental"
-]
+] as const;
 
 export interface FooterContactInfo {
     type: 'phone' | 'hours' | 'location';
@@ -84,4 +84,4 @@ export const FOOTER_CONTACT_INFO: FooterContactInfo[] = [
         type: 'location',
         value: 'Amamorley Community Town, Accra'
     }
-];
+] as const;
