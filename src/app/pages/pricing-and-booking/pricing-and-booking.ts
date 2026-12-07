@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Seo } from '../../services/seo/seo';
-import { HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.constants';
+import { FAQS, HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.constants';
 
 @Component({
   selector: 'app-pricing-and-booking',
@@ -10,6 +10,9 @@ import { HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.c
   styleUrl: './pricing-and-booking.css',
 })
 export class PricingAndBooking {
+  public readonly faqs = FAQS;
+  public readonly openFaqIndex = signal<number | null>(0);
+
   public readonly homeCleaningPrices = HOME_CLEANING_PRICES;
   private readonly seoService = inject(Seo);
 
@@ -154,5 +157,11 @@ export class PricingAndBooking {
     }
 
     return 'Please check this field.';
+  }
+
+  public toggleFaq(index: number): void {
+    this.openFaqIndex.update(current =>
+      current === index ? null : index
+    );
   }
 }
