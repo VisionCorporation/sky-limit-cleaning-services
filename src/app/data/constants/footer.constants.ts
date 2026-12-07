@@ -23,7 +23,7 @@ export const FOOTER_SOCIAL_LINKS: FooterSocialLink[] = [
     },
     {
         name: 'WhatsApp',
-        url: 'https://wa.me/skylimitcleaningservice',
+        url: 'https://wa.me/233548093344',
         ariaLabel: 'Chat with Sky Limit Cleaning Services on WhatsApp'
     }
 ];
