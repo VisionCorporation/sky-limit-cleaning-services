@@ -1,9 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Seo } from '../../services/seo/seo';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-blog',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './blog.html',
   styleUrl: './blog.css',
 })

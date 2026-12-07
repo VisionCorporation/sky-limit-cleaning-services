@@ -143,3 +143,37 @@
         }
     </div>
 </section>
+
+<section
+    class="w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] max-w-300 mx-auto relative overflow-hidden bg-linear-to-br from-primary to-mid-blue text-on-primary rounded-xl py-section-sm sm:py-section-lg px-10 mb-20">
+    <div class="pointer-events-none absolute -top-12 right-12 w-56 h-56 rounded-full bg-surface/10"></div>
+    <div class="pointer-events-none absolute -bottom-16 left-12 w-48 h-48 rounded-full bg-surface/5"></div>
+
+    <div class="relative max-w-192.5 mx-auto flex flex-col items-center text-center gap-6">
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-primary text-balance">
+            Ready for a space that is actually spotless?
+        </h2>
+
+        <p class="font-body text-body-lg-mobile sm:text-body-lg text-on-primary max-w-xl">
+            Tell us what needs cleaning and get a free quote today.
+        </p>
+
+        <a routerLink="/pricing-and-booking" fragment="booking-form" data-component-id="button-primary"
+            data-component-type="button" data-component-variant="primary"
+            class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-surface text-primary px-8 py-3.5 font-label text-label-md sm:text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+
+            <span>Book Now</span>
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                class="shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+            </svg>
+        </a>
+
+        <p class="font-label text-label-md text-on-primary">
+            No Limits, Just Spotless Results.
+        </p>
+    </div>
+</section>
