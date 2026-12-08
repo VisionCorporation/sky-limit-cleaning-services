@@ -1,104 +1,202 @@
+
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { Seo } from '../../services/seo/seo';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { catchError, finalize, map, of, startWith, Subject, switchMap, tap } from 'rxjs';
+import { Seo } from '../../services/seo/seo';
+import { Contentful } from '../../services/contentful/contentful';
 
 @Component({
   selector: 'app-blog',
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: './blog.html',
   styleUrl: './blog.css',
 })
 export class Blog {
   private readonly seoService = inject(Seo);
+  private readonly contentfulService = inject(Contentful);
+  private readonly reloadPosts$ = new Subject<void>();
+  public readonly isLoading = signal(true);
+  public readonly hasError = signal(false);
   public readonly searchTerm = signal('');
-  public readonly selectedCategory = signal<string>('All');
-  public readonly categories = [
-    'All',
-    'Home',
-    'Office',
-    'Moving',
-    'Laundry',
-    'Carpets',
-  ]
+  public readonly selectedCategory = signal('All');
 
-  public readonly blogPosts = [
-    {
-      id: 'home-cleaning-preparation',
-      category: 'Home',
-      date: 'Nov 20, 2026',
-      title: 'How to Prepare Your Home for a Professional Clean',
-      excerpt: 'Simple 10-minute steps to clear surfaces so our crew can focus on deep cleaning.',
-      slug: 'prepare-your-home-for-professional-cleaning',
-    },
-    {
-      id: 'move-out-cleaning-checklist',
-      category: 'Moving',
-      date: 'Nov 24, 2026',
-      title: 'Move-Out Cleaning Checklist: Leave the Place Spotless',
-      excerpt: 'A room-by-room guide to passing landlord inspections and getting your deposit back.',
-      slug: 'move-out-cleaning-checklist',
-    },
-    {
-      id: 'post-construction-cleaning',
-      category: 'Home',
-      date: 'Nov 12, 2026',
-      title: 'What to Expect from Post-Construction Cleaning',
-      excerpt: 'How we remove fine cement dust, paint splatters, and builder residue safely.',
-      slug: 'post-construction-cleaning',
-    },
-    {
-      id: 'carpet-cleaning-accra',
-      category: 'Carpets',
-      date: 'Nov 04, 2026',
-      title: 'How Often Should You Clean Your Carpets? A Guide for Accra Homes',
-      excerpt: 'Harmattan dust and humidity affect rugs faster than you think—here is the ideal schedule.',
-      slug: 'carpet-cleaning-guide-accra',
-    },
-    {
-      id: 'laundry-pickup-delivery',
-      category: 'Laundry',
-      date: 'Oct 28, 2026',
-      title: 'Is Laundry Pickup Worth It? What You Actually Save',
-      excerpt: 'Breaking down the weekend hours, water, and ironing effort you get back every week.',
-      slug: 'laundry-pickup-worth-it',
-    },
-  ]
+  public readonly blogPosts = toSignal(
+    this.reloadPosts$.pipe(
+      startWith(undefined),
 
+      tap(() => {
+        this.isLoading.set(true);
+        this.hasError.set(false);
+      }),
 
-  constructor() {
-    this.seoService.updatePageSeo({
-      title: 'Cleaning Tips & Guides for Accra Homes | Sky Limit Blog',
-      description: 'Practical cleaning guides from professionals: move-out checklists, carpet care, post-construction cleanup and laundry tips for homes and offices in Ghana.',
-      url: 'https://skylimitcleaningservice.com/blog',
-      image: 'https://skylimitcleaningservice.com/assets/images/blog-og-image.jpeg',
-    });
+      switchMap(() =>
+        this.contentfulService.getAllPosts().pipe(
+          map(response => response.items),
+
+          catchError(() => {
+            this.hasError.set(true);
+            return of([]);
+          }),
+
+          finalize(() => {
+            this.isLoading.set(false);
+          })
+        )
+      )
+    ),
+    { initialValue: [] }
+  );
+
+  public retryPosts(): void {
+    this.reloadPosts$.next();
   }
 
+  public readonly categories = computed(() => {
+    const categoryNames = this.blogPosts()
+      .filter(post => !post.fields.featured)
+      .map(post => this.getCategoryName(post.fields.category))
+      .filter((name): name is string => !!name);
+
+    return ['All', ...new Set(categoryNames)];
+  });
+
+  public readonly featuredPost = computed(() =>
+    this.blogPosts().find(post => post.fields.featured)
+  );
+
   public readonly filteredPosts = computed(() => {
-    const category = this.selectedCategory();
+    const category = this.selectedCategory().toLowerCase();
     const search = this.searchTerm().trim().toLowerCase();
 
-    return this.blogPosts.filter(post => {
+    return this.blogPosts().filter(post => {
+      const fields = post.fields;
+
+      if (fields.featured) {
+        return false;
+      }
+
+      const postCategory = this.getCategoryName(fields.category) ?? '';
+
       const matchesCategory =
-        category === 'All' || post.category === category;
+        category === 'all' ||
+        postCategory.toLowerCase() === category;
 
       const matchesSearch =
-        post.title.toLowerCase().includes(search) ||
-        post.excerpt.toLowerCase().includes(search) ||
-        post.category.toLowerCase().includes(search);
+        !search ||
+        fields.title.toLowerCase().includes(search) ||
+        (fields.excerpt ?? '').toLowerCase().includes(search) ||
+        postCategory.toLowerCase().includes(search);
 
       return matchesCategory && matchesSearch;
     });
   });
 
+  constructor() {
+    this.seoService.updatePageSeo({
+      title: 'Cleaning Tips & Guides for Accra Homes | Sky Limit Blog',
+      description:
+        'Practical cleaning guides from professionals: move-out checklists, carpet care, post-construction cleanup and laundry tips for homes and offices in Ghana.',
+      url: 'https://skylimitcleaningservice.com/blog',
+      image: 'https://skylimitcleaningservice.com/assets/images/blog-og-image.jpeg',
+    });
+  }
+
+  public getCategoryName(category: unknown): string | undefined {
+    if (
+      !category ||
+      typeof category !== 'object' ||
+      !('fields' in category)
+    ) {
+      return undefined;
+    }
+
+    const fields = category.fields;
+
+    if (
+      !fields ||
+      typeof fields !== 'object' ||
+      !('name' in fields) ||
+      typeof fields.name !== 'string'
+    ) {
+      return undefined;
+    }
+
+    return fields.name;
+  }
+
+  public getImageUrl(asset: unknown): string | null {
+    if (
+      !asset ||
+      typeof asset !== 'object' ||
+      !('fields' in asset)
+    ) {
+      return null;
+    }
+
+    const fields = asset.fields;
+
+    if (
+      !fields ||
+      typeof fields !== 'object' ||
+      !('file' in fields)
+    ) {
+      return null;
+    }
+
+    const file = fields.file;
+
+    if (
+      !file ||
+      typeof file !== 'object' ||
+      !('url' in file) ||
+      typeof file.url !== 'string'
+    ) {
+      return null;
+    }
+
+    const url = file.url;
+
+    return url.startsWith('//') ? `https:${url}` : url;
+  }
+
+  public getImageTitle(asset: unknown): string | undefined {
+    if (
+      !asset ||
+      typeof asset !== 'object' ||
+      !('fields' in asset)
+    ) {
+      return undefined;
+    }
+
+    const fields = asset.fields;
+
+    if (
+      !fields ||
+      typeof fields !== 'object' ||
+      !('title' in fields) ||
+      typeof fields.title !== 'string'
+    ) {
+      return undefined;
+    }
+
+    return fields.title;
+  }
+
   public selectCategory(
     category: string,
-    button: HTMLButtonElement,
-    tabContainer: HTMLDivElement
+    button?: HTMLButtonElement,
+    tabContainer?: HTMLDivElement
   ): void {
     this.selectedCategory.set(category);
 
-    if (typeof window === 'undefined' || window.innerWidth >= 768) {
+    if (
+      typeof window === 'undefined' ||
+      window.innerWidth >= 768 ||
+      !button ||
+      !tabContainer
+    ) {
       return;
     }
 
