@@ -55,23 +55,13 @@ export class BlogPost {
           return of<BlogPostState>({ status: 'not-found' });
         }
 
-        return forkJoin({
-          response: this.contentfulService.getPostBySlug(slug),
-          allPosts: this.contentfulService.getAllPosts().pipe(
-            catchError(() => of(null)),
-          ),
-        }).pipe(
-          map(({ response }): BlogPostState => {
+        return this.contentfulService.getPostBySlug(slug).pipe(
+          map((response): BlogPostState => {
             const post = response.items[0];
 
-            if (!post) {
-              return { status: 'not-found' };
-            }
-
-            return {
-              status: 'success',
-              post,
-            };
+            return post
+              ? { status: 'success', post }
+              : { status: 'not-found' };
           }),
           catchError(() => of<BlogPostState>({ status: 'error' })),
           startWith<BlogPostState>({ status: 'loading' }),
