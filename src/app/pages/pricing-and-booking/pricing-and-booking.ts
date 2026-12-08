@@ -58,8 +58,8 @@ export class PricingAndBooking {
     this.seoService.updatePageSeo({
       title: 'Cleaning Prices & Book Online in Accra | Sky Limit',
       description: 'See Sky Limit\'s cleaning prices from GH₵1,000, then send your booking straight to WhatsApp.Transparent, negotiable quotes for homes and offices in Accra.',
-      url: 'https://skylimitcleaningservice.com/pricing-and-booking',
-      image: 'https://skylimitcleaningservice.com/assets/images/pricing-og-image.jpeg',
+      url: 'https://www.skylimitcleaningservicegh.com/pricing-and-booking',
+      image: 'https://www.skylimitcleaningservicegh.com/assets/images/pricing-og-image.jpeg',
     });
   }
 

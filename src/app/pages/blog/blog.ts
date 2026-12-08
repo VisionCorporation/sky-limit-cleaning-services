@@ -98,8 +98,8 @@ export class Blog {
       title: 'Cleaning Tips & Guides for Accra Homes | Sky Limit Blog',
       description:
         'Practical cleaning guides from professionals: move-out checklists, carpet care, post-construction cleanup and laundry tips for homes and offices in Ghana.',
-      url: 'https://skylimitcleaningservice.com/blog',
-      image: 'https://skylimitcleaningservice.com/assets/images/blog-og-image.jpeg',
+      url: 'https://www.skylimitcleaningservicegh.com/blog',
+      image: 'https://www.skylimitcleaningservicegh.com/assets/images/blog-og-image.jpeg',
     });
   }
 

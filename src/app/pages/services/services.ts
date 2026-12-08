@@ -18,8 +18,8 @@ export class Services {
     this.seoService.updatePageSeo({
       title: 'Cleaning & Laundry Services in Accra | Sky Limit',
       description: 'Home, office, move-in/move-out, post-construction, event and carpet cleaning, plus laundry with pickup and delivery and equipment rental in Accra.',
-      url: 'https://skylimitcleaningservice.com/services',
-      image: 'https://skylimitcleaningservice.com/assets/images/services-og-image.jpeg',
+      url: 'https://www.skylimitcleaningservicegh.com/services',
+      image: 'https://www.skylimitcleaningservicegh.com/assets/images/services-og-image.jpeg',
     });
   }
 }
