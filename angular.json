@@ -13,6 +13,15 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "allowedCommonJsDependencies": [
+              "json-stringify-safe",
+              "lodash/isPlainObject.js",
+              "follow-redirects",
+              "https-proxy-agent",
+              "form-data",
+              "lodash/isString.js",
+              "qs"
+            ],
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
