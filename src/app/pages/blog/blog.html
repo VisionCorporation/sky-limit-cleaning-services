@@ -127,6 +127,7 @@
                 }
 
                 <a [routerLink]="['/blog', featured.fields.slug]"
+                    [attr.aria-label]="'Read more about ' + featured.fields.title"
                     class="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-md hover:bg-primary-30 transition-colors duration-300">
 
                     <span>Read more</span>
