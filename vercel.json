@@ -3,11 +3,8 @@
     "version": 2,
     "framework": null,
     "buildCommand": "npm run build",
+    "outputDirectory": null,
     "rewrites": [
-        {
-            "source": "/",
-            "destination": "/api"
-        },
         {
             "source": "/(.*)",
             "destination": "/api"
@@ -15,7 +12,7 @@
     ],
     "functions": {
         "api/index.mjs": {
-            "includeFiles": "dist/sky-limit-cleaning-services/**"
+            "includeFiles": "dist/**"
         }
     }
 }
