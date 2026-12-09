@@ -99,7 +99,7 @@ export class PricingAndBooking {
     const booking = this.preview;
 
     return [
-      '*NEW BOOKING REQUEST - Sky Limit Cleaning Service*',
+      '*NEW BOOKING REQUEST - Sky Limit Cleaning Services*',
       '',
       `*Name:* ${booking.fullName || 'Not provided'}`,
       `*Phone:* ${booking.phoneNumber || 'Not provided'}`,

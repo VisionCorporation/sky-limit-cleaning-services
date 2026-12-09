@@ -99,11 +99,11 @@ export class BlogPost {
       this.seoService.updatePageSeo({
         title:
           article.fields.seoTitle ??
-          `${article.fields.title} | Sky Limit Cleaning Service`,
+          `${article.fields.title} | Sky Limit Cleaning Services`,
         description:
           article.fields.seoDescription ??
           article.fields.excerpt ??
-          'Cleaning tips and practical guides from Sky Limit Cleaning Service.',
+          'Cleaning tips and practical guides from Sky Limit Cleaning Services.',
         url: `https://www.skylimitcleaningservicegh.com/blog/${article.fields.slug}`,
         image: this.getImageUrl(article.fields.featuredImage) ?? undefined,
       });

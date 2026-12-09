@@ -18,7 +18,7 @@ export class Home {
 
   constructor() {
     this.seoService.updatePageSeo({
-      title: 'Sky Limit Cleaning Service | Home & Office Cleaning in Accra',
+      title: 'Sky Limit Cleaning Services | Home & Office Cleaning in Accra',
       description: 'Reliable house, office and post-construction cleaning in Accra, plus laundry pickup and delivery. Rooms from GH₵1,000. Book on WhatsApp for a fast quote.',
       url: 'https://www.skylimitcleaningservicegh.com/',
       image: 'https://www.skylimitcleaningservicegh.com/assets/images/homepage-og-image.jpeg',

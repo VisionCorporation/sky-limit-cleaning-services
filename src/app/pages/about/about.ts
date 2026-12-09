@@ -14,8 +14,8 @@ export class About {
 
   constructor() {
     this.seoService.updatePageSeo({
-      title: 'About Sky Limit Cleaning Service | Ghanaian-Owned',
-      description: 'Meet Sky Limit Cleaning Service, a Ghanaian-owned company founded by Robert Akansah. Our story, mission and values: No Limits, Just Spotless Results.',
+      title: 'About Sky Limit Cleaning Services | Ghanaian-Owned',
+      description: 'Meet Sky Limit Cleaning Services, a Ghanaian-owned company founded by Robert Akansah. Our story, mission and values: No Limits, Just Spotless Results.',
       url: 'https://www.skylimitcleaningservicegh.com/about',
       image: 'https://www.skylimitcleaningservicegh.com/assets/images/about-og-image.jpeg',
     });
