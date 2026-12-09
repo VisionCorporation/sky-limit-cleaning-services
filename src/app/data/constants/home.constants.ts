@@ -16,7 +16,7 @@ export interface Service {
 
 export const SERVICES: Service[] = [
     {
-        title: 'Home Cleaning',
+        title: 'House Cleaning',
         description: 'A fresh, healthy home on your schedule',
         icon: 'home'
     },

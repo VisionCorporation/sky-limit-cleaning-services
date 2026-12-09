@@ -20,7 +20,7 @@ export class PricingAndBooking {
   private readonly whatsappNumber = '233548093344';
 
   public readonly services = [
-    'Home Cleaning',
+    'House Cleaning',
     'Office Cleaning',
     'Move-In / Move-Out Cleaning',
     'Post-Construction Cleaning',
@@ -47,7 +47,7 @@ export class PricingAndBooking {
       Validators.required,
       Validators.pattern(/^[+]?[\d\s()-]{7,20}$/)
     ]],
-    service: ['Home Cleaning', Validators.required],
+    service: ['House Cleaning', Validators.required],
     propertySize: ['3 bedroom', Validators.required],
     location: ['', Validators.required],
     preferredDateTime: [''],
@@ -131,7 +131,7 @@ export class PricingAndBooking {
     window.open(url, '_blank', 'noopener,noreferrer');
 
     this.bookingForm.reset({
-      service: 'Home Cleaning',
+      service: 'House Cleaning',
       propertySize: '3 bedroom'
     });
 

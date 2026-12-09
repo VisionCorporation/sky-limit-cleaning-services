@@ -1,6 +1,6 @@
 export const SERVICES = [
     {
-        title: 'Home Cleaning',
+        title: 'House Cleaning',
         icon: 'home',
         imagePosition: 'left',
         image: 'assets/images/home-cleaning.webp',
