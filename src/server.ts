@@ -13,8 +13,8 @@ const app = express();
 const angularApp = new AngularNodeAppEngine({
   allowedHosts: [
     'sky-limit-cleaning-services.vercel.app',
-    'www.skylimitcleaningservicegh.com',
-    'skylimitcleaningservicegh.com'
+    'www.skylimitcleaningservices.com',
+    'skylimitcleaningservices.com'
   ],
   trustProxyHeaders: [
     'x-forwarded-for',
