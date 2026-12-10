@@ -205,6 +205,7 @@ html {
         color: var(--color-on-surface);
         background-color: var(--color-surface);
         line-height: 1.6;
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
