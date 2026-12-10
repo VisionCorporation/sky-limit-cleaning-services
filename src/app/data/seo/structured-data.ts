@@ -19,8 +19,8 @@ export const FOUNDER_ID = `${SITE_URL}/about#founder`;
 export const BUSINESS_LOGO =
     `${SITE_URL}/assets/icons/sky-limit-logo.svg`;
 
-export const DEFAULT_IMAGE =
-    `${SITE_URL}/assets/images/default-og-image.jpg`;
+export const HOME_IMAGE =
+    `${SITE_URL}/assets/images/home-og-image.jpeg`;
 
 // -----------------------------------------------------------------------------
 // Shared entities: included on every page
@@ -43,7 +43,7 @@ export const GLOBAL_SCHEMA_GRAPH: SchemaNode[] = [
             url: BUSINESS_LOGO,
         },
 
-        image: DEFAULT_IMAGE,
+        image: HOME_IMAGE,
 
         founder: {
             '@id': FOUNDER_ID,
@@ -178,7 +178,7 @@ export const HOMEPAGE_SCHEMA = withGlobalSchema({
     },
     primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: DEFAULT_IMAGE,
+        url: HOME_IMAGE,
     },
     inLanguage: 'en-GH',
 });
@@ -517,7 +517,7 @@ export function createBlogArticleSchema(
 ): SchemaNode {
     const articleUrl = `${SITE_URL}/blog/${encodeURIComponent(article.slug)}`;
     const articleId = `${articleUrl}#blogposting`;
-    const imageUrl = article.image || DEFAULT_IMAGE;
+    const imageUrl = article.image || HOME_IMAGE;
 
     const authorName = article.authorName || 'Sky Limit Cleaning Team';
 

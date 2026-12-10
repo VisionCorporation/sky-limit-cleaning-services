@@ -61,7 +61,7 @@ export class PricingAndBooking {
       description:
         'See Sky Limit\'s cleaning prices from GH₵1,000, then send your booking straight to WhatsApp. Transparent, negotiable quotes for homes and offices in Accra.',
       url: `${SITE_URL}/pricing-and-booking`,
-      image: `${SITE_URL}/assets/images/pricing-og-image.jpeg`,
+      image: `${SITE_URL}/assets/images/pricing-and-booking-og-image.jpeg`,
       type: 'website',
       structuredData: PRICING_AND_BOOKING_SCHEMA,
     });
