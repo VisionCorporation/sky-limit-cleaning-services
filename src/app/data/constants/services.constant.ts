@@ -3,7 +3,7 @@ export const SERVICES = [
         title: 'House Cleaning',
         icon: 'home',
         imagePosition: 'left',
-        image: 'assets/images/home-cleaning.webp',
+        image: 'assets/images/house-cleaning.webp',
         imageAlt: 'Spotless modern Ghanaian living room and kitchen',
         description:
             'Regular or one-off cleaning for single rooms, apartments, family homes and villas. We work through kitchens, bathrooms, bedrooms and living areas with care, so you come home to a place that feels fresh and looked after. Prices start from GH₵1,000.',
@@ -39,7 +39,7 @@ export const SERVICES = [
         title: 'Before & After Event Cleaning',
         icon: 'event',
         imagePosition: 'left',
-        image: 'assets/images/event-cleaning.webp',
+        image: 'assets/images/before-and-after-event-cleaning.webp',
         imageAlt: 'Clean event venue ready for guests',
         description:
             'We prepare your venue before guests arrive and restore it afterwards, so you can focus on the occasion rather than the clean-up.',
