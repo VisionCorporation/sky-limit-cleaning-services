@@ -187,10 +187,6 @@
    BASE STYLES
 ========================================= */
 
-html {
-    scroll-behavior: smooth;
-}
-
 @layer base {
     :root {
         --fw-regular: 400;
