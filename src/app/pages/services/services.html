@@ -112,8 +112,9 @@
                     {{ service.description }}
                 </p>
 
-                <a routerLink="/pricing-and-booking"
-                    class="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-md hover:bg-primary-30 transition-colors duration-state-change">
+                <a [routerLink]="['/pricing-and-booking']" [queryParams]="{ service: service.slug }" class="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-primary
+                    text-on-primary px-6 py-3 font-label text-label-md hover:bg-primary-30 transition-colors
+                    duration-state-change">
 
                     <span>Get a quote</span>
 
@@ -228,7 +229,7 @@
         </div>
 
         <div appReveal>
-            <a routerLink="/pricing-and-booking"
+            <a routerLink="/pricing-and-booking" fragment="booking-form"
                 class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-surface text-primary px-7 py-3.5 font-label text-label-md sm:text-label-lg hover:bg-surface-subtle transition-colors">
                 Schedule a Laundry Pickup
             </a>
@@ -271,7 +272,7 @@
             </div>
         </div>
 
-        <a routerLink=""
+        <a [routerLink]="['/pricing-and-booking']" [queryParams]="{ service: 'equipment-rental' }"
             class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-primary bg-surface text-primary px-6 sm:px-7 py-3 font-label text-label-md sm:text-label-lg hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
             Ask about rental
         </a>

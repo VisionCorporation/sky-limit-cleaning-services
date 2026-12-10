@@ -1,6 +1,7 @@
 export const SERVICES = [
     {
         title: 'House Cleaning',
+        slug: 'house-cleaning',
         icon: 'home',
         imagePosition: 'left',
         image: 'assets/images/house-cleaning.webp',
@@ -10,6 +11,7 @@ export const SERVICES = [
     },
     {
         title: 'Office Cleaning',
+        slug: 'office-cleaning',
         icon: 'office',
         imagePosition: 'right',
         image: 'assets/images/office-cleaning.webp',
@@ -19,6 +21,7 @@ export const SERVICES = [
     },
     {
         title: 'Move-In / Move-Out Cleaning',
+        slug: 'move-in-move-out-cleaning',
         icon: 'moving',
         imagePosition: 'left',
         image: 'assets/images/move-in-move-out-cleaning.webp',
@@ -28,6 +31,7 @@ export const SERVICES = [
     },
     {
         title: 'Post-Construction Cleaning',
+        slug: 'post-construction-cleaning',
         icon: 'construction',
         imagePosition: 'right',
         image: 'assets/images/post-construction-cleaning.webp',
@@ -37,6 +41,7 @@ export const SERVICES = [
     },
     {
         title: 'Before & After Event Cleaning',
+        slug: 'event-cleaning',
         icon: 'event',
         imagePosition: 'left',
         image: 'assets/images/before-and-after-event-cleaning.webp',
@@ -46,6 +51,7 @@ export const SERVICES = [
     },
     {
         title: 'Carpet Cleaning',
+        slug: 'carpet-cleaning',
         icon: 'carpet',
         imagePosition: 'right',
         image: 'assets/images/carpet-cleaning.webp',

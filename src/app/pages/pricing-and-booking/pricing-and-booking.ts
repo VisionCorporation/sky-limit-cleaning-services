@@ -4,6 +4,8 @@ import { Seo } from '../../services/seo/seo';
 import { FAQS, HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.constants';
 import { PRICING_AND_BOOKING_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
 import { MOTION } from '../../directives/motion';
+import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-pricing-and-booking',
@@ -14,6 +16,7 @@ import { MOTION } from '../../directives/motion';
 export class PricingAndBooking {
   public readonly faqs = FAQS;
   public readonly openFaqIndex = signal<number | null>(0);
+  private readonly route = inject(ActivatedRoute);
 
   public readonly homeCleaningPrices = HOME_CLEANING_PRICES;
   private readonly seoService = inject(Seo);
@@ -31,6 +34,17 @@ export class PricingAndBooking {
     'Laundry (Wash, Dry & Iron)',
     'Cleaning Equipment Rental'
   ];
+
+  private readonly serviceSlugMap: Record<string, string> = {
+    'house-cleaning': 'House Cleaning',
+    'office-cleaning': 'Office Cleaning',
+    'move-in-move-out-cleaning': 'Move-In / Move-Out Cleaning',
+    'post-construction-cleaning': 'Post-Construction Cleaning',
+    'event-cleaning': 'Before & After Event Cleaning',
+    'carpet-cleaning': 'Carpet Cleaning',
+    'laundry': 'Laundry (Wash, Dry & Iron)',
+    'equipment-rental': 'Cleaning Equipment Rental'
+  };
 
   public readonly propertySizes = [
     'Single room',
@@ -66,6 +80,22 @@ export class PricingAndBooking {
       type: 'website',
       structuredData: PRICING_AND_BOOKING_SCHEMA,
     });
+
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed())
+      .subscribe(params => {
+        const slug = params.get('service');
+
+        if (!slug) {
+          return;
+        }
+
+        const selectedService = this.serviceSlugMap[slug];
+
+        if (selectedService) {
+          this.bookingForm.controls.service.setValue(selectedService);
+        }
+      });
   }
 
 
@@ -136,7 +166,7 @@ export class PricingAndBooking {
     window.open(url, '_blank', 'noopener,noreferrer');
 
     this.bookingForm.reset({
-      service: 'House Cleaning',
+      service: this.bookingForm.controls.service.value,
       propertySize: '3 bedroom'
     });
 
