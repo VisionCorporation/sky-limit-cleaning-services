@@ -122,18 +122,18 @@ export const REASONS = [
 
 export const REVIEWS = [
     {
-        name: 'Akosua Boateng',
+        name: 'Mr. Djan',
         comment:
-            'They handled our move-in deep clean in East Legon. Every bathroom tile, kitchen cabinet, and window track was spotless.',
+            'Well appreciated Customer relation. Excellent service delivery and I highly recommend their services.',
     },
     {
-        name: 'Kofi Owusu-Ansah',
+        name: 'Joseph Moro',
         comment:
-            'We use Sky Limit for both our Airport Residential office and weekly laundry pickup. Always punctual and transparent with quotes.',
+            'I hired them once and won\'t hesitate to hire them again. They pay attention to details. They always leave your space without any blemish',
     },
     {
-        name: 'Efua Quartey',
+        name: 'Azah Sethina',
         comment:
-            'After our renovation in Cantonments, the cement dust was everywhere. Their post-construction crew made the place livable in one day.',
+            'The team is exceptionally good 👏 Your work at my apartment exceeds my expectations. I’m surely booking you again for my wedding venue',
     },
 ] as const;
