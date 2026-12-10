@@ -142,8 +142,8 @@ export const FAQS = [
     },
     {
         id: 'equipment',
-        question: 'Do you have your own cleaning equipments?',
-        answer: 'Yes, we have all the equipments.',
+        question: 'Do you have your own cleaning equipment?',
+        answer: 'Yes, we have our own cleaning equipment to ensure efficient and quality service delivery.',
     },
     {
         id: 'recurring',
