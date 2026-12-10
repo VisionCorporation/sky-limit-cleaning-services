@@ -24,14 +24,14 @@ export class Reveal {
       this.motion.init();
       this.motion.run(() => {
         this.ctx = gsap.context(() => {
-          this.el.style.transition = 'none'; // stop Tailwind transitions fighting GSAP
+          this.el.style.transition = 'none';
           gsap.fromTo(
             this.el,
             { opacity: 0, ...FROM[this.variant() || 'up'] },
             {
               opacity: 1, x: 0, y: 0, scale: 1,
               duration: 0.9, delay: this.revealDelay(),
-              clearProps: CLEAR, // gives hover effects back afterwards
+              clearProps: CLEAR, 
               scrollTrigger: { trigger: this.el, start: 'top 88%', once: true },
             }
           );

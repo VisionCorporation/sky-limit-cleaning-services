@@ -5,7 +5,7 @@ import { CLEAR, Motion } from '../../services/motion/motion';
 
 @Directive({ selector: '[appStagger]' })
 export class Stagger {
-  readonly selector = input('', { alias: 'appStagger' }); // optional: animate matches instead of direct children
+  readonly selector = input('', { alias: 'appStagger' });
   readonly each = input(0.08, { alias: 'staggerEach', transform: numberAttribute });
 
   private host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
