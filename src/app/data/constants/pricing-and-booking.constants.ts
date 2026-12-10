@@ -8,6 +8,121 @@ export const HOME_CLEANING_PRICES = [
     { propertySize: 'Full house', startingPrice: 'From GH₵2,000' },
 ] as const;
 
+interface ServiceDetailConfig {
+    label: string;
+    options: string[];
+}
+
+export const SERVICE_DETAILS = {
+    'House Cleaning': {
+        label: 'Property size',
+        options: [
+            'Single room',
+            'Chamber and hall',
+            '2 bedroom',
+            '3 bedroom',
+            '4 bedroom',
+            '5 bedroom',
+            'Full house',
+            'Not sure'
+        ]
+    },
+
+    'Office Cleaning': {
+        label: 'Office size',
+        options: [
+            'Small office',
+            'Medium office',
+            'Large office',
+            'Multiple floors',
+            'Not sure'
+        ]
+    },
+
+    'Move-In / Move-Out Cleaning': {
+        label: 'Property size',
+        options: [
+            'Single room',
+            'Chamber and hall',
+            '2 bedroom',
+            '3 bedroom',
+            '4 bedroom',
+            '5 bedroom',
+            'Full house',
+            'Not sure'
+        ]
+    },
+
+    'Post-Construction Cleaning': {
+        label: 'Property size',
+        options: [
+            'Single room',
+            'Chamber and hall',
+            '2 bedroom',
+            '3 bedroom',
+            '4 bedroom',
+            '5 bedroom',
+            'Full house',
+            'Not sure'
+        ]
+    },
+
+    'Before & After Event Cleaning': {
+        label: 'Event / venue size',
+        options: [
+            'Small event',
+            'Medium event',
+            'Large event',
+            'Not sure'
+        ]
+    },
+
+    'Carpet Cleaning': {
+        label: 'Number of carpets',
+        options: [
+            '1 carpet',
+            '2–3 carpets',
+            '4–5 carpets',
+            'More than 5 carpets',
+            'Not sure'
+        ]
+    },
+
+    'Laundry (Wash, Dry & Iron)': {
+        label: 'Laundry quantity',
+        options: [
+            'Small load',
+            'Medium load',
+            'Large load',
+            'Bulk laundry',
+            'Not sure'
+        ]
+    },
+
+    'Cleaning Equipment Rental': {
+        label: 'Equipment required',
+        options: [
+            'Vacuum cleaner',
+            'Carpet cleaning machine',
+            'Pressure washer',
+            'Other equipment',
+            'Not sure'
+        ]
+    }
+} satisfies Record<string, ServiceDetailConfig>;
+
+export type ServiceName = keyof typeof SERVICE_DETAILS;
+
+export const SERVICE_SLUG_MAP: Record<string, string> = {
+    'house-cleaning': 'House Cleaning',
+    'office-cleaning': 'Office Cleaning',
+    'move-in-move-out-cleaning': 'Move-In / Move-Out Cleaning',
+    'post-construction-cleaning': 'Post-Construction Cleaning',
+    'event-cleaning': 'Before & After Event Cleaning',
+    'carpet-cleaning': 'Carpet Cleaning',
+    'laundry': 'Laundry (Wash, Dry & Iron)',
+    'equipment-rental': 'Cleaning Equipment Rental'
+};
 
 export const FAQS = [
     {
