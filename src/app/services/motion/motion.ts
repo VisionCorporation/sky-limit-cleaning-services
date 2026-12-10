@@ -19,7 +19,6 @@ export class Motion {
     gsap.registerPlugin(ScrollTrigger);
     gsap.defaults({ ease: 'power3.out', duration: 0.8 });
 
-    // Lazy images change page height, so re-measure triggers when they load
     let t: ReturnType<typeof setTimeout>;
     document.addEventListener('load', () => {
       clearTimeout(t);
@@ -27,7 +26,6 @@ export class Motion {
     }, true);
   }
 
-  // keep GSAP/ScrollTrigger out of Angular change detection
   run<T>(fn: () => T): T {
     return this.zone.runOutsideAngular(fn);
   }
