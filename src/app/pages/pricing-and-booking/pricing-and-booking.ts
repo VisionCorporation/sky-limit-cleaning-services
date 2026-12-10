@@ -1,15 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Seo } from '../../services/seo/seo';
-import { FAQS, HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.constants';
+import { FAQS, HOME_CLEANING_PRICES, SERVICE_DETAILS, SERVICE_SLUG_MAP, ServiceName } from '../../data/constants/pricing-and-booking.constants';
 import { PRICING_AND_BOOKING_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
 import { MOTION } from '../../directives/motion';
-import { ActivatedRoute } from '@angular/router';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-pricing-and-booking',
-  imports: [ReactiveFormsModule, MOTION],
+  imports: [ReactiveFormsModule, RouterLink, MOTION],
   templateUrl: './pricing-and-booking.html',
   styleUrl: './pricing-and-booking.css',
 })
@@ -17,46 +17,7 @@ export class PricingAndBooking {
   public readonly faqs = FAQS;
   public readonly openFaqIndex = signal<number | null>(0);
   private readonly route = inject(ActivatedRoute);
-
-  public readonly homeCleaningPrices = HOME_CLEANING_PRICES;
-  private readonly seoService = inject(Seo);
-
   private readonly fb = inject(FormBuilder);
-  private readonly whatsappNumber = '233548093344';
-
-  public readonly services = [
-    'House Cleaning',
-    'Office Cleaning',
-    'Move-In / Move-Out Cleaning',
-    'Post-Construction Cleaning',
-    'Before & After Event Cleaning',
-    'Carpet Cleaning',
-    'Laundry (Wash, Dry & Iron)',
-    'Cleaning Equipment Rental'
-  ];
-
-  private readonly serviceSlugMap: Record<string, string> = {
-    'house-cleaning': 'House Cleaning',
-    'office-cleaning': 'Office Cleaning',
-    'move-in-move-out-cleaning': 'Move-In / Move-Out Cleaning',
-    'post-construction-cleaning': 'Post-Construction Cleaning',
-    'event-cleaning': 'Before & After Event Cleaning',
-    'carpet-cleaning': 'Carpet Cleaning',
-    'laundry': 'Laundry (Wash, Dry & Iron)',
-    'equipment-rental': 'Cleaning Equipment Rental'
-  };
-
-  public readonly propertySizes = [
-    'Single room',
-    'Chamber and hall',
-    '2 bedroom',
-    '3 bedroom',
-    '4 bedroom',
-    '5 bedroom',
-    'Full house',
-    'Not sure'
-  ];
-
   public readonly bookingForm = this.fb.group({
     fullName: ['', [Validators.required, Validators.minLength(2)]],
     phoneNumber: ['', [
@@ -64,13 +25,34 @@ export class PricingAndBooking {
       Validators.pattern(/^[+]?[\d\s()-]{7,20}$/)
     ]],
     service: ['House Cleaning', Validators.required],
-    propertySize: ['3 bedroom', Validators.required],
+    serviceDetails: ['', Validators.required],
     location: ['', Validators.required],
     preferredDateTime: [''],
     details: ['']
   });
+  public readonly services = Object.keys(SERVICE_DETAILS) as ServiceName[];
+  public readonly selectedService = toSignal(
+    this.bookingForm.controls.service.valueChanges,
+    { initialValue: 'House Cleaning' }
+  );
+
+  public readonly serviceDetailConfig = computed(() => {
+    const service = this.selectedService() as ServiceName;
+
+    return SERVICE_DETAILS[service] ?? SERVICE_DETAILS['House Cleaning'];
+  });
+  public readonly homeCleaningPrices = HOME_CLEANING_PRICES;
+  private readonly seoService = inject(Seo);
+  private readonly whatsappNumber = '233548093344';
+  private readonly serviceSlugMap = SERVICE_SLUG_MAP
 
   constructor() {
+    this.bookingForm.controls.service.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => {
+        this.bookingForm.controls.serviceDetails.reset('');
+      });
+
     this.seoService.updatePageSeo({
       title: 'Cleaning Prices & Book Online in Accra | Sky Limit',
       description:
@@ -139,7 +121,7 @@ export class PricingAndBooking {
       `*Name:* ${booking.fullName || 'Not provided'}`,
       `*Phone:* ${booking.phoneNumber || 'Not provided'}`,
       `*Service:* ${booking.service}`,
-      `*Property size:* ${booking.propertySize}`,
+      `*${this.serviceDetailConfig().label}:* ${booking.serviceDetails}`,
       `*Location:* ${booking.location || 'Not provided'}`,
       `*Preferred date/time:* ${this.formattedDateTime}`,
       `*Details:* ${this.formattedDetails}`
@@ -166,8 +148,8 @@ export class PricingAndBooking {
     window.open(url, '_blank', 'noopener,noreferrer');
 
     this.bookingForm.reset({
-      service: this.bookingForm.controls.service.value,
-      propertySize: '3 bedroom'
+      service: 'House Cleaning',
+      serviceDetails: '',
     });
 
   }

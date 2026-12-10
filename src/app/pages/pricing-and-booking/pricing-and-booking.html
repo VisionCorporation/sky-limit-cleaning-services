@@ -117,7 +117,7 @@
             </p>
 
             <div>
-                <a href="#booking-form"
+                <a [routerLink]="[]" fragment="booking-form"
                     class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-md hover:bg-primary-30 transition-colors">
                     Request a Quote
                 </a>
@@ -176,7 +176,9 @@
                 </label>
 
                 <label class="flex flex-col gap-1.5">
-                    <span class="font-label text-label-md text-on-surface">Service needed</span>
+                    <span class="font-label text-label-md text-on-surface">
+                        Service needed
+                    </span>
 
                     <select formControlName="service"
                         class="w-full rounded border border-outline-strong bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-bright-blue/30 focus:outline-none">
@@ -187,14 +189,27 @@
                 </label>
 
                 <label class="flex flex-col gap-1.5">
-                    <span class="font-label text-label-md text-on-surface">Property size</span>
+                    <span class="font-label text-label-md text-on-surface">
+                        {{ serviceDetailConfig().label }} <span class="text-on-surface-muted">(required)</span>
+                    </span>
 
-                    <select formControlName="propertySize"
+                    <select formControlName="serviceDetails"
+                        [class.border-red-500]="bookingForm.controls.fullName.touched && bookingForm.controls.fullName.invalid"
                         class="w-full rounded border border-outline-strong bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-bright-blue/30 focus:outline-none">
-                        @for (size of propertySizes; track size) {
-                        <option [value]="size">{{ size }}</option>
+                        <option value="" disabled>
+                            Select {{ serviceDetailConfig().label.toLowerCase() }}
+                        </option>
+
+                        @for (option of serviceDetailConfig().options; track option) {
+                        <option [value]="option">{{ option }}</option>
                         }
                     </select>
+
+                    @if (getFieldError('serviceDetails')) {
+                    <span class="text-red-600 text-xs font-body">
+                        {{ getFieldError('serviceDetails') }}
+                    </span>
+                    }
                 </label>
 
                 <label class="flex flex-col gap-1.5">
@@ -215,7 +230,7 @@
 
                 <label class="flex flex-col gap-1.5">
                     <span class="font-label text-label-md text-on-surface">
-                        Preferred date and time
+                        Preferred date and time <span class="text-on-surface-muted">(optional)</span>
                     </span>
 
                     <input type="datetime-local" formControlName="preferredDateTime"
@@ -291,13 +306,21 @@
                     </p>
 
                     <p><strong>Name:</strong> {{ preview.fullName || 'Not provided' }}</p>
-                    <p><strong>Phone:</strong> {{ formattedPhoneNumber || 'Not provided' }}</p>
+                    <p><strong>Phone:</strong> {{ formattedPhoneNumber }}</p>
                     <p><strong>Service:</strong> {{ preview.service }}</p>
-                    <p><strong>Property size:</strong> {{ preview.propertySize }}</p>
+
+                    <p>
+                        <strong>{{ serviceDetailConfig().label }}:</strong>
+                        {{ preview.serviceDetails || 'Not provided' }}
+                    </p>
+
                     <p><strong>Location:</strong> {{ preview.location || 'Not provided' }}</p>
-                    <p><strong>Preferred date/time:</strong> {{ formattedDateTime === 'Not specified' ? 'Not specified'
-                        :
-                        formattedDateTime }}</p>
+
+                    <p>
+                        <strong>Preferred date/time:</strong>
+                        {{ formattedDateTime }}
+                    </p>
+
                     <p><strong>Details:</strong> {{ formattedDetails === 'None provided' ? 'Not provided' :
                         formattedDetails }}</p>
 
