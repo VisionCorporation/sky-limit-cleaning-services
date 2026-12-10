@@ -11,6 +11,7 @@ export interface PageSeoConfig {
   description: string;
   url: string;
   image?: string;
+  type?: 'website' | 'article';
   structuredData?: StructuredData;
 }
 
@@ -47,7 +48,12 @@ export class Seo {
 
     this.meta.updateTag({
       property: 'og:type',
-      content: 'website',
+      content: config.type ?? 'website',
+    });
+
+    this.meta.updateTag({
+      property: 'og:site_name',
+      content: 'Sky Limit Cleaning Services',
     });
 
     this.meta.updateTag({
@@ -86,6 +92,7 @@ export class Seo {
     }
 
     this.updateCanonicalUrl(config.url);
+
     this.updateStructuredData(config.structuredData);
   }
 
@@ -107,6 +114,7 @@ export class Seo {
       script = this.document.createElement('script');
       script.id = scriptId;
       script.type = 'application/ld+json';
+
       this.document.head.appendChild(script);
     }
 
@@ -122,6 +130,7 @@ export class Seo {
     if (!link) {
       link = this.document.createElement('link');
       link.setAttribute('rel', 'canonical');
+
       this.document.head.appendChild(link);
     }
 
