@@ -40,6 +40,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "contentful": "^11.12.10",
     "express": "^5.1.0",
+    "gsap": "^3.15.1",
     "postcss": "^8.5.34",
     "rxjs": "~7.8.0",
     "tailwindcss": "^4.3.5",
