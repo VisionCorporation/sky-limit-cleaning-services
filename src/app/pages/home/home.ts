@@ -24,7 +24,7 @@ export class Home {
       description:
         'Reliable house, office and post-construction cleaning in Accra, plus laundry pickup and delivery. Rooms from GH₵1,000. Book on WhatsApp for a fast quote.',
       url: `${SITE_URL}/`,
-      image: `${SITE_URL}/assets/images/homepage-og-image.jpeg`,
+      image: `${SITE_URL}/assets/images/home-og-image.jpeg`,
       type: 'website',
       structuredData: HOMEPAGE_SCHEMA,
     });
