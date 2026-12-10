@@ -45,7 +45,7 @@
                     </svg>
                 </a>
 
-                <a routerLink="/pricing-and-booking"
+                <a routerLink="/pricing-and-booking" fragment="booking-form"
                     class="inline-flex items-center justify-center gap-2 rounded-full border border-surface text-on-primary px-6 sm:px-7 py-3.5 font-label text-label-md sm:text-label-lg hover:bg-surface/10 transition-colors duration-state-change">
                     <span>Get a Free Quote</span>
                 </a>
@@ -340,8 +340,8 @@
         </div>
 
         <div appReveal>
-            <a routerLink="/pricing-and-booking" data-component-id="button-primary" data-component-type="button"
-                data-component-variant="primary"
+            <a routerLink="/pricing-and-booking" fragment="booking-form" data-component-id="button-primary"
+                data-component-type="button" data-component-variant="primary"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary sm:px-7 sm:py-3.5 px-6 py-3.5 font-label text-label-md sm:text-label-lg hover:bg-primary-30 transition-colors duration-state-change">
                 <span>Schedule a Laundry Pickup</span>
             </a>
@@ -424,7 +424,8 @@
                 </p>
             </div>
 
-            <a href="#google-reviews"
+            <a href="https://share.google/CfRb9YtMjZE4VA5bU" target="_blank" rel="noopener noreferrer"
+                aria-label="View All Reviews on Google"
                 class="hidden md:inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-surface text-primary px-6 py-2.5 font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change">
                 <span>Read all reviews on Google</span>
             </a>
