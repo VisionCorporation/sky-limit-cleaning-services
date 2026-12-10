@@ -3,10 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Seo } from '../../services/seo/seo';
 import { FAQS, HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.constants';
 import { PRICING_AND_BOOKING_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
+import { MOTION } from '../../directives/motion';
 
 @Component({
   selector: 'app-pricing-and-booking',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MOTION],
   templateUrl: './pricing-and-booking.html',
   styleUrl: './pricing-and-booking.css',
 })

@@ -1,7 +1,7 @@
 <section class="relative overflow-hidden bg-surface-subtle py-20 px-5 sm:py-28 sm:px-6 border-b border-outline">
     <div class="pointer-events-none absolute -top-12 right-10 w-48 h-48 rounded-full bg-primary/5"></div>
     <div class="pointer-events-none absolute -bottom-10 left-20 w-32 h-32 rounded-full bg-bright-blue/10"></div>
-    <div class="relative w-full max-w-300 mx-auto flex flex-col items-start gap-3 sm:gap-4">
+    <div appHeroIntro class="relative w-full max-w-300 mx-auto flex flex-col items-start gap-3 sm:gap-4">
         <span
             class="inline-flex items-center gap-2 w-fit rounded-full bg-primary/10 text-primary px-4 py-1.5 font-label text-label-sm">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -40,7 +40,7 @@
 <section class="py-section-lg px-6">
     <div class="max-w-300 mx-auto flex flex-col gap-20">
         @for (service of services; track service.title) {
-        <div
+        <div appStagger
             class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center border border-outline md:border-none p-3 md:p-0 rounded">
 
             @if (service.imagePosition === 'left') {
@@ -149,7 +149,7 @@
 <section class="relative overflow-hidden bg-linear-to-br from-primary to-mid-blue text-on-primary py-section-lg px-6">
     <div class="pointer-events-none absolute -top-12 -right-12 w-64 h-64 rounded-full bg-surface/10"></div>
     <div class="relative max-w-300 mx-auto flex flex-col gap-10">
-        <div class="flex flex-col gap-3 max-w-2xl">
+        <div appReveal class="flex flex-col gap-3 max-w-2xl">
             <h2 class="font-headline sm:text-headline-lg text-on-primary text-headline-lg-mobile">Laundry: Wash, Dry
                 &amp; Iron</h2>
             <p class="font-body sm:text-body-lg text-pretty text-body-md text-primary-95">
@@ -160,7 +160,7 @@
         </div>
 
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+        <div appStagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
             @for (step of laundrySteps; track step.number) {
             <div class="relative flex flex-col items-center gap-5">
 
@@ -227,7 +227,7 @@
 
         </div>
 
-        <div>
+        <div appReveal>
             <a routerLink="/pricing-and-booking"
                 class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-surface text-primary px-7 py-3.5 font-label text-label-md sm:text-label-lg hover:bg-surface-subtle transition-colors">
                 Schedule a Laundry Pickup
@@ -237,7 +237,7 @@
 </section>
 
 <section class="py-10 sm:py-12 lg:py-16 px-4 sm:px-6 bg-surface-subtle">
-    <div
+    <div appReveal
         class="max-w-300 mx-auto bg-surface rounded-xl border border-outline p-5 sm:p-7 lg:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 lg:gap-8">
         <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-5 max-w-2xl">
             <span
@@ -284,7 +284,7 @@
     <div class="pointer-events-none absolute -top-12 right-12 w-56 h-56 rounded-full bg-surface/10"></div>
     <div class="pointer-events-none absolute -bottom-16 left-12 w-48 h-48 rounded-full bg-surface/5"></div>
 
-    <div class="relative max-w-192.5 mx-auto flex flex-col items-center text-center gap-6">
+    <div appStagger class="relative max-w-192.5 mx-auto flex flex-col items-center text-center gap-6">
         <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-primary text-balance">
             Do not see exactly what you need?
         </h2>

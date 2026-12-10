@@ -20,6 +20,7 @@ import { BlogPostSkeleton } from '../../interfaces/blog-post.interface';
 import { ContentfulRichTextPipe } from '../../shared/pipes/contentful-rich-text-pipe';
 import { Seo } from '../../services/seo/seo';
 import { createBlogArticleSchema, SITE_URL } from '../../data/seo/structured-data';
+import { MOTION } from '../../directives/motion';
 
 type BlogPostEntry = Entry<BlogPostSkeleton, undefined, string>;
 
@@ -34,7 +35,7 @@ type BlogPostState =
 
 @Component({
   selector: 'app-blog-post',
-  imports: [RouterLink, DatePipe, ContentfulRichTextPipe],
+  imports: [RouterLink, DatePipe, ContentfulRichTextPipe, MOTION],
   templateUrl: './blog-post.html',
   styleUrl: './blog-post.css',
 })

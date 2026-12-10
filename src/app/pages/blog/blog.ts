@@ -7,10 +7,11 @@ import { catchError, finalize, map, of, startWith, Subject, switchMap, tap } fro
 import { Seo } from '../../services/seo/seo';
 import { Contentful } from '../../services/contentful/contentful';
 import { BLOG_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
+import { MOTION } from '../../directives/motion';
 
 @Component({
   selector: 'app-blog',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, MOTION],
   templateUrl: './blog.html',
   styleUrl: './blog.css',
 })

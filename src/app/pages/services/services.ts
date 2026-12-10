@@ -3,10 +3,11 @@ import { Seo } from '../../services/seo/seo';
 import { LAUNDRY_STEPS, SERVICES } from '../../data/constants/services.constant';
 import { RouterLink } from '@angular/router';
 import { SERVICES_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
+import { MOTION } from '../../directives/motion';
 
 @Component({
   selector: 'app-services',
-  imports: [RouterLink],
+  imports: [RouterLink, MOTION],
   templateUrl: './services.html',
   styleUrl: './services.css',
 })

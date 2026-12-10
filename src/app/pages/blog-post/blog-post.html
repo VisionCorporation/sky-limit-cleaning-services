@@ -80,7 +80,7 @@
 }
 @else if (post(); as article) {
 <section class="bg-surface-subtle px-4 sm:px-6 pt-8 sm:pt-12 lg:pt-14 pb-7 sm:pb-8">
-    <div class="max-w-300 mx-auto text-center">
+    <div appHeroIntro class="max-w-300 mx-auto text-center">
 
         <nav aria-label="Breadcrumb"
             class="flex flex-wrap justify-center items-center gap-2 font-body text-body-sm text-on-surface-muted mb-5 sm:mb-7">
@@ -134,7 +134,7 @@
 @if (getImageUrl(article.fields.featuredImage); as imageUrl) {
 <section class="px-4 sm:px-6">
     <div class="max-w-300 mx-auto">
-        <div
+        <div appReveal="scale"
             class="relative aspect-video sm:aspect-16/7 lg:aspect-16/6 min-h-0 sm:min-h-64 lg:min-h-80 xl:min-h-96 overflow-hidden rounded-lg sm:rounded-xl bg-surface-subtle">
             <img [src]="imageUrl" [alt]="getImageTitle(article.fields.featuredImage) || article.fields.title"
                 loading="eager" fetchpriority="high" width="1200" height="675"
@@ -146,7 +146,7 @@
 
 <section class="px-4 sm:px-6 py-8 sm:py-12 lg:py-14 xl:py-16">
     <div class="max-w-300 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12">
-        <article class="lg:col-span-8 min-w-0">
+        <article appReveal="fade" class="lg:col-span-8 min-w-0">
 
             @if (article.fields.excerpt) {
             <p
@@ -207,7 +207,7 @@
             </div>
         </article>
 
-        <aside class="lg:col-span-4 flex flex-col gap-6">
+        <aside appStagger class="lg:col-span-4 flex flex-col gap-6">
             <div class="rounded-xl bg-primary text-on-primary p-5 sm:p-6 lg:p-7">
                 <div class="flex items-center gap-2 mb-3">
                     <span class="font-label text-title-lg sm:text-headline-sm">Need it done for you?</span>

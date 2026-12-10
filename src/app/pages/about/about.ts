@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { Seo } from '../../services/seo/seo';
 import { VALUES } from '../../data/constants/about.constant';
 import { ABOUT_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
+import { MOTION } from '../../directives/motion';
 
 @Component({
   selector: 'app-about',
-  imports: [],
+  imports: [MOTION],
   templateUrl: './about.html',
   styleUrl: './about.css',
 })
