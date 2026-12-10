@@ -19,6 +19,7 @@ import { Contentful } from '../../services/contentful/contentful';
 import { BlogPostSkeleton } from '../../interfaces/blog-post.interface';
 import { ContentfulRichTextPipe } from '../../shared/pipes/contentful-rich-text-pipe';
 import { Seo } from '../../services/seo/seo';
+import { createBlogArticleSchema, SITE_URL } from '../../data/seo/structured-data';
 
 type BlogPostEntry = Entry<BlogPostSkeleton, undefined, string>;
 
@@ -96,16 +97,39 @@ export class BlogPost {
         return;
       }
 
+      const slug = article.fields.slug;
+
+      if (!slug) {
+        return;
+      }
+
+      const description =
+        article.fields.seoDescription ??
+        article.fields.excerpt ??
+        'Cleaning tips and practical guides from Sky Limit Cleaning Services.';
+
+      const image = this.getImageUrl(article.fields.featuredImage);
+
+      const schema = createBlogArticleSchema({
+        title: article.fields.title,
+        slug,
+        description,
+        image,
+        publishedDate: article.fields.publishedDate ?? null,
+        authorName:
+          this.getAuthorName(article.fields.author) ??
+          'Sky Limit Cleaning Team',
+      });
+
       this.seoService.updatePageSeo({
         title:
           article.fields.seoTitle ??
           `${article.fields.title} | Sky Limit Cleaning Services`,
-        description:
-          article.fields.seoDescription ??
-          article.fields.excerpt ??
-          'Cleaning tips and practical guides from Sky Limit Cleaning Services.',
-        url: `https://www.skylimitcleaningservicegh.com/blog/${article.fields.slug}`,
-        image: this.getImageUrl(article.fields.featuredImage) ?? undefined,
+        description,
+        url: `${SITE_URL}/blog/${encodeURIComponent(slug)}`,
+        image: image ?? undefined,
+        type: 'article',
+        structuredData: schema,
       });
     });
   }
@@ -262,7 +286,7 @@ export class BlogPost {
   }
 
   public getWhatsAppShareUrl(title: string, slug?: string): string {
-    const articleUrl = `https://www.skylimitcleaningservicegh.com/blog/${slug ?? ''}`;
+    const articleUrl = `https://www.skylimitcleaningservices.com/blog/${slug ?? ''}`;
     const message = `${title} ${articleUrl}`;
 
     return `https://wa.me/?text=${encodeURIComponent(message)}`;

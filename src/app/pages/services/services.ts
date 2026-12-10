@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Seo } from '../../services/seo/seo';
 import { LAUNDRY_STEPS, SERVICES } from '../../data/constants/services.constant';
 import { RouterLink } from '@angular/router';
+import { SERVICES_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
 
 @Component({
   selector: 'app-services',
@@ -17,9 +18,12 @@ export class Services {
   constructor() {
     this.seoService.updatePageSeo({
       title: 'Cleaning & Laundry Services in Accra | Sky Limit',
-      description: 'Home, office, move-in/move-out, post-construction, event and carpet cleaning, plus laundry with pickup and delivery and equipment rental in Accra.',
-      url: 'https://www.skylimitcleaningservicegh.com/services',
-      image: 'https://www.skylimitcleaningservicegh.com/assets/images/services-og-image.jpeg',
+      description:
+        'Home, office, move-in/move-out, post-construction, event and carpet cleaning, plus laundry with pickup and delivery and equipment rental in Accra.',
+      url: `${SITE_URL}/services`,
+      image: `${SITE_URL}/assets/images/services-og-image.jpeg`,
+      type: 'website',
+      structuredData: SERVICES_SCHEMA,
     });
   }
 }

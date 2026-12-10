@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { catchError, finalize, map, of, startWith, Subject, switchMap, tap } from 'rxjs';
 import { Seo } from '../../services/seo/seo';
 import { Contentful } from '../../services/contentful/contentful';
+import { BLOG_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
 
 @Component({
   selector: 'app-blog',
@@ -98,8 +99,10 @@ export class Blog {
       title: 'Cleaning Tips & Guides for Accra Homes | Sky Limit Blog',
       description:
         'Practical cleaning guides from professionals: move-out checklists, carpet care, post-construction cleanup and laundry tips for homes and offices in Ghana.',
-      url: 'https://www.skylimitcleaningservicegh.com/blog',
-      image: 'https://www.skylimitcleaningservicegh.com/assets/images/blog-og-image.jpeg',
+      url: `${SITE_URL}/blog`,
+      image: `${SITE_URL}/assets/images/blog-og-image.jpeg`,
+      type: 'website',
+      structuredData: BLOG_SCHEMA,
     });
   }
 

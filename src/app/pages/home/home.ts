@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LAUNDRY_PROCESS, REASONS, REVIEWS, SERVICES } from '../../data/constants/home.constants';
 import { Seo } from '../../services/seo/seo';
+import { HOMEPAGE_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
 
 @Component({
   selector: 'app-home',
@@ -19,9 +20,12 @@ export class Home {
   constructor() {
     this.seoService.updatePageSeo({
       title: 'Sky Limit Cleaning Services | Home & Office Cleaning in Accra',
-      description: 'Reliable house, office and post-construction cleaning in Accra, plus laundry pickup and delivery. Rooms from GH₵1,000. Book on WhatsApp for a fast quote.',
-      url: 'https://www.skylimitcleaningservicegh.com/',
-      image: 'https://www.skylimitcleaningservicegh.com/assets/images/homepage-og-image.jpeg',
+      description:
+        'Reliable house, office and post-construction cleaning in Accra, plus laundry pickup and delivery. Rooms from GH₵1,000. Book on WhatsApp for a fast quote.',
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/assets/images/homepage-og-image.jpeg`,
+      type: 'website',
+      structuredData: HOMEPAGE_SCHEMA,
     });
   }
 }

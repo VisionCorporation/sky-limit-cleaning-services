@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Seo } from '../../services/seo/seo';
 import { VALUES } from '../../data/constants/about.constant';
+import { ABOUT_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
 
 @Component({
   selector: 'app-about',
@@ -15,9 +16,12 @@ export class About {
   constructor() {
     this.seoService.updatePageSeo({
       title: 'About Sky Limit Cleaning Services | Ghanaian-Owned',
-      description: 'Meet Sky Limit Cleaning Services, a Ghanaian-owned company founded by Robert Akansah. Our story, mission and values: No Limits, Just Spotless Results.',
-      url: 'https://www.skylimitcleaningservicegh.com/about',
-      image: 'https://www.skylimitcleaningservicegh.com/assets/images/about-og-image.jpeg',
+      description:
+        'Meet Sky Limit Cleaning Services, a Ghanaian-owned company founded by Robert Akansah. Our story, mission and values: No Limits, Just Spotless Results.',
+      url: `${SITE_URL}/about`,
+      image: `${SITE_URL}/assets/images/about-og-image.jpeg`,
+      type: 'website',
+      structuredData: ABOUT_SCHEMA,
     });
   }
 }

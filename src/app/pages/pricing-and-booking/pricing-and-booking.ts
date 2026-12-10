@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Seo } from '../../services/seo/seo';
 import { FAQS, HOME_CLEANING_PRICES } from '../../data/constants/pricing-and-booking.constants';
+import { PRICING_AND_BOOKING_SCHEMA, SITE_URL } from '../../data/seo/structured-data';
 
 @Component({
   selector: 'app-pricing-and-booking',
@@ -57,9 +58,12 @@ export class PricingAndBooking {
   constructor() {
     this.seoService.updatePageSeo({
       title: 'Cleaning Prices & Book Online in Accra | Sky Limit',
-      description: 'See Sky Limit\'s cleaning prices from GH₵1,000, then send your booking straight to WhatsApp.Transparent, negotiable quotes for homes and offices in Accra.',
-      url: 'https://www.skylimitcleaningservicegh.com/pricing-and-booking',
-      image: 'https://www.skylimitcleaningservicegh.com/assets/images/pricing-og-image.jpeg',
+      description:
+        'See Sky Limit\'s cleaning prices from GH₵1,000, then send your booking straight to WhatsApp. Transparent, negotiable quotes for homes and offices in Accra.',
+      url: `${SITE_URL}/pricing-and-booking`,
+      image: `${SITE_URL}/assets/images/pricing-og-image.jpeg`,
+      type: 'website',
+      structuredData: PRICING_AND_BOOKING_SCHEMA,
     });
   }
 
