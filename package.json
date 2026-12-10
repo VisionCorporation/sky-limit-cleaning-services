@@ -3,11 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "generate:sitemap": "node scripts/generate-sitemap.js",
     "generate:env": "node scripts/generate-env.mjs",
     "prestart": "npm run generate:env",
     "prebuild": "npm run generate:env",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && npm run generate:sitemap",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:sky-limit-cleaning-services": "node dist/sky-limit-cleaning-services/server/server.mjs"
