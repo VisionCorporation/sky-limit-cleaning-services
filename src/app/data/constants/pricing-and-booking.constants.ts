@@ -108,6 +108,11 @@ export const SERVICE_DETAILS = {
             'Other equipment',
             'Not sure'
         ]
+    },
+
+    'Other': {
+        label: 'Service description',
+        options: []
     }
 } satisfies Record<string, ServiceDetailConfig>;
 
@@ -121,7 +126,8 @@ export const SERVICE_SLUG_MAP: Record<string, string> = {
     'event-cleaning': 'Before & After Event Cleaning',
     'carpet-cleaning': 'Carpet Cleaning',
     'laundry': 'Laundry (Wash, Dry & Iron)',
-    'equipment-rental': 'Cleaning Equipment Rental'
+    'equipment-rental': 'Cleaning Equipment Rental',
+    'other': 'Other'
 };
 
 export const FAQS = [
