@@ -110,6 +110,14 @@ export const SERVICE_DETAILS = {
         ]
     },
 
+    'Complete Facility Management & House Care': {
+        label: 'Type of property care',
+        options: [
+            'Facility management and care',
+        ]
+    },
+
+
     'Other': {
         label: 'Service description',
         options: []
@@ -127,6 +135,8 @@ export const SERVICE_SLUG_MAP: Record<string, string> = {
     'carpet-cleaning': 'Carpet Cleaning',
     'laundry': 'Laundry (Wash, Dry & Iron)',
     'equipment-rental': 'Cleaning Equipment Rental',
+    'facility-management-and-house-care':
+        'Complete Facility Management & House Care',
     'other': 'Other'
 };
 
